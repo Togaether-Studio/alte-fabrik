@@ -176,15 +176,14 @@
     return `
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <div class="topbar"><div class="wrap">
-  <span class="live${st.open ? "" : " closed"}"><i></i>${st.text}</span>
-  <span><a href="${CONTACT.telHref}">Tel.: ${CONTACT.tel}</a><span class="hide-xs"><span class="sep">/</span><a href="${CONTACT.waHref}">WhatsApp: ${CONTACT.wa}</a></span><span class="hide-sm"><span class="sep">/</span>${CONTACT.street}, ${CONTACT.city}</span></span>
+  <span class="live${st.open ? "" : " closed"}" data-drop="3"><i></i>${st.text}</span>
+  <span class="topbar-contact"><a href="${CONTACT.telHref}">Tel.: ${CONTACT.tel}</a><span data-drop="2"><span class="sep">/</span><a href="${CONTACT.waHref}">WhatsApp: ${CONTACT.wa}</a></span><span data-drop="1"><span class="sep">/</span>${CONTACT.street}, ${CONTACT.city}</span></span>
 </div></div>
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Alte Fabrik Köthen, zur Startseite">${logo()}<span class="brand-txt"><b>Alte Fabrik</b><span>Köthen · seit 1996</span></span></a>
   <nav class="mainnav" aria-label="Hauptnavigation">${nav}</nav>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">${I.hiBars}<span class="menu-txt">Menü</span></button>
   <div class="header-cta">
-    <a class="btn btn-secondary" href="alpha-cooling.html#termin">Alpha Cooling testen ${I.arrow}</a>
     <a class="btn btn-primary" href="probetraining.html">Probetraining ${I.arrow}</a>
   </div>
 </div></header>
@@ -784,7 +783,8 @@
         ["Fr", "Freitag", "16:00–19:30 Uhr"],
         ["Sa", "Samstag", "10:00–13:00 Uhr"],
         ["So", "Sonntag", ""]];
-      const rows = W.map(([d, long, t, note]) => `<li${t ? "" : ' class="is-closed"'}><span class="sw-day"><abbr title="${long}">${d}</abbr>${note ? ` <span class="sw-note">(${note})</span>` : ""}</span><span class="sw-time">${t || "geschlossen"}</span></li>`).join("");
+      const VENUS = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M12 14.5V22M8.5 18.5h7"/></svg>`;
+      const rows = W.map(([d, long, t, note]) => `<li class="${t ? "" : "is-closed"}${note ? " is-women" : ""}"><span class="sw-day"><abbr title="${long}">${d}</abbr></span>${note ? `<span class="sw-women">${VENUS}${note}</span>` : ""}<span class="sw-time">${t || "geschlossen"}</span></li>`).join("");
       return `<ul class="sauna-week ${el.dataset.class || ""}" aria-label="Saunazeiten">${rows}</ul>`;
     },
     // Sauna section: the photo fills the band, a dark panel in the middle carries text and hours.
@@ -900,7 +900,7 @@
         <p class="mt-24 measure bv-lead">Mit betrieblichem Gesundheitsmanagement (BGM) bekommen deine Mitarbeitenden günstigere Mitgliedschaften bei uns. Das stärkt die Gesundheit deines Teams und kann sich für dein Unternehmen steuerlich lohnen.</p></div>
       <aside class="bv-contact" aria-label="Ansprechpartnerin für BGM">
         <div class="bv-person"><img src="assets/img/charis.jpg" alt="Charis Mansfeld-Römer, Ansprechpartnerin für BGM" loading="lazy">
-          <div><p class="bv-name">Charis Mansfeld-Römer</p><p class="bv-qual">Fitnessfachwirtin B.Sc. und Ernährungsberaterin DGE</p><p class="bv-role">Leitung Betriebliches Gesundheitsmanagement</p></div></div>
+          <div><p class="bv-name">Charis Mansfeld-Römer</p><p class="bv-qual">Fitnessfachwirtin B.Sc. und Ernährungsberaterin DGE</p><p class="bv-role">Leitung Betriebliches Gesundheits&shy;management</p></div></div>
         <a class="btn btn-primary btn-lg bv-cta" href="erstgespraech.html">BGM-Angebot anfragen ${I.arrow}</a>
         <a class="bv-more" href="firmenfitness.html">Mehr zu unserem BGM-Angebot erfahren ${I.arrow}</a>
       </aside>
@@ -914,9 +914,7 @@
       <li class="bv-card bv-tax">
         <h3 class="h4">${ic(EURO)}Steuerliche Vorteile</h3>
         <p>Bis 50&nbsp;€ im Monat kannst du als Sachbezug steuer- und abgabenfrei übernehmen.</p>
-        <table class="bv-table"><caption>Beispiel</caption>
-          <thead><tr><th scope="col">Laufzeit</th><th scope="col">Du zahlst</th><th scope="col">Deine Mitarbeitenden zahlen</th></tr></thead>
-          <tbody><tr><th scope="row">24 Monate</th><td>50&nbsp;€</td><td>9&nbsp;€ im Monat</td></tr><tr><th scope="row">12 Monate</th><td>50&nbsp;€</td><td>19&nbsp;€ im Monat</td></tr></tbody></table>
+        <div class="bv-ex" role="group" aria-label="Beispielrechnung"><p class="bv-ex-cap">Beispiel</p><div class="bv-ex-grid"><div class="bv-ex-card"><p class="bv-ex-term">24 Monate Laufzeit</p><dl><div><dt>Du zahlst</dt><dd>50&nbsp;€ im Monat</dd></div><div class="bv-ex-hi"><dt>Deine Mitarbeitenden zahlen</dt><dd>9&nbsp;€ <span>im Monat</span></dd></div></dl></div><div class="bv-ex-card"><p class="bv-ex-term">12 Monate Laufzeit</p><dl><div><dt>Du zahlst</dt><dd>50&nbsp;€ im Monat</dd></div><div class="bv-ex-hi"><dt>Deine Mitarbeitenden zahlen</dt><dd>19&nbsp;€ <span>im Monat</span></dd></div></dl></div></div></div>
         <p class="bv-note">Voraussetzung: Die 50&nbsp;€ sind nicht schon durch andere Sachbezüge belegt, und der Zuschuss kommt zusätzlich zum Gehalt. Steuerliche Details klärst du am besten mit deiner Steuerberatung.</p>
         <p class="bv-note">Außerdem kannst du zertifizierte Präventionskurse bis 600&nbsp;€ im Jahr pro Mitarbeitendem steuer- und beitragsfrei übernehmen.</p>
       </li>
@@ -995,6 +993,14 @@
   if (!EMBED) {
     document.body.insertAdjacentHTML("afterbegin", header(document.body.dataset.page));
     // height of top bar + sticky header, so the hero can fill exactly the rest of the first screen
+    // top bar stays on one line: when it doesn't fit, drop the address first, then WhatsApp, then the status (the phone number always stays)
+    const fitTopbar = () => {
+      const w = $(".topbar .wrap"); if (!w || !w.offsetParent) return;
+      const drops = $$("[data-drop]", w).sort((x, y) => x.dataset.drop - y.dataset.drop);
+      drops.forEach((d) => (d.hidden = false));
+      for (const d of drops) { if (w.scrollWidth <= w.clientWidth) break; d.hidden = true; }
+    };
+    fitTopbar(); window.addEventListener("resize", fitTopbar); if (document.fonts) document.fonts.ready.then(fitTopbar);
     const setChrome = () => { const t = $(".topbar"), h = $(".site-header"); document.documentElement.style.setProperty("--chrome-h", ((t ? t.offsetHeight : 0) + (h ? h.offsetHeight : 0)) + "px"); document.documentElement.style.setProperty("--header-h", (h ? h.offsetHeight : 0) + "px"); };
     setChrome(); window.addEventListener("resize", setChrome); if (document.fonts) document.fonts.ready.then(setChrome);
     document.body.insertAdjacentHTML("beforeend", footer());
@@ -1061,8 +1067,21 @@
       $$(`[data-cats]`, document.getElementById(g.dataset.filterGroup)).forEach((it) => { it.hidden = cat !== "all" && !it.dataset.cats.split(" ").includes(cat); });
       // alternating photo rows (Firmenfitness offer list): keep left/right alternating among the rows still shown
       $$(".ang-row:not([hidden])", document.getElementById(g.dataset.filterGroup)).forEach((r, i) => r.classList.toggle("rev", i % 2 === 1));
+      capAng(document.getElementById(g.dataset.filterGroup), true);
     }
+    const am = e.target.closest("[data-ang-more]");
+    if (am) { const l = document.getElementById(am.getAttribute("aria-controls")); const first = l.querySelector(".ang-row.over-cap:not([hidden])"); l.classList.remove("is-capped"); am.parentElement.hidden = true; if (first) { first.setAttribute("tabindex", "-1"); first.focus({ preventScroll: true }); } return; }
   });
+  // Firmenfitness offer list: show the first 3 rows (of the current filter), the button opens the rest
+  function capAng(l, reset) {
+    if (!l || !l.classList.contains("ang-list")) return;
+    const btn = document.querySelector(`[data-ang-more][aria-controls="${l.id}"]`);
+    if (reset) l.classList.add("is-capped");
+    const rows = [...l.querySelectorAll(".ang-row:not([hidden])")];
+    rows.forEach((r, i) => r.classList.toggle("over-cap", i >= 3));
+    if (btn) { const rest = rows.length - 3; btn.parentElement.hidden = rest <= 0 || !l.classList.contains("is-capped"); btn.firstChild.textContent = `${rest} weitere anzeigen `; }
+  }
+  document.querySelectorAll(".ang-list").forEach((l) => capAng(l, true));
   window.addEventListener("message", (e) => { if (e.data && e.data.afOpen && MODALS[e.data.afOpen]) { $$(".modal.open").forEach(closeModal); openModal(e.data.afOpen, document.activeElement); } });
   document.addEventListener("keydown", (e) => {
     const m = $$(".modal.open").pop(); if (!m) return;
