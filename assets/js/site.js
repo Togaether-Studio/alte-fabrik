@@ -696,8 +696,8 @@
     kontakt: () => ({ title: "Kontakt", cls: "narrow", html: contactForm() }),
     kursplan: () => ({ title: "Kursplan", cls: "wide", html: `<div data-kursplan></div>` }),
     preise: () => ({ title: "Mitgliedschaft & Preise", cls: "wide", html: '<iframe class="embed" src="preise.html?embed=1" title="Mitgliedschaft & Preise"></iframe>' }),
-    video: (t) => ({ title: t.dataset.title || "Video", cls: "wide video", html: `<video controls playsinline preload="metadata" poster="${t.dataset.poster || ""}" style="width:100%;max-height:78vh;background:#000"><source src="${t.dataset.src}" type="video/mp4"></video>
-      <p class="cell small" style="color:#C3CBD2">Falls das Video nicht startet: Datei <code>${t.dataset.src}</code> ablegen (liegt im Drive-Ordner „Bilder/videos“).</p>` }),
+    video: (t) => ({ title: t.dataset.title || "Video", cls: "wide video", html: `<video controls playsinline preload="metadata" poster="${t.dataset.poster || ""}" style="width:100%;max-height:78vh;background:var(--color-black)"><source src="${t.dataset.src}" type="video/mp4"></video>
+      <p class="cell small" style="color:var(--color-on-dark-secondary)">Falls das Video nicht startet: Datei <code>${t.dataset.src}</code> ablegen (liegt im Drive-Ordner „Bilder/videos“).</p>` }),
   };
   let lastFocus = null;
   function openModal(kind, trigger) {
@@ -937,9 +937,9 @@
     <div class="map"><iframe title="Karte: Alte Fabrik Köthen, Dessauer Str. 9-10, 06366 Köthen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Dessauer%20Str.%209-10%2C%2006366%20K%C3%B6then&z=16&output=embed"></iframe>
       <a class="pin-label" href="${CONTACT.maps}">Route in Google Maps planen ↗</a></div>
     <div class="cell-lg loc-card"><h2 id="loc-h">Damit du uns gut findest</h2>
-      <address class="mt-24 h4" style="font-style:normal;font-weight:400">${CONTACT.street}<br>${CONTACT.city}</address>
+      <address class="mt-24 h4" style="font-style:normal;font-weight:var(--font-weight-400)">${CONTACT.street}<br>${CONTACT.city}</address>
       <div class="contact-btns mt-24"><a class="contact-line" href="${CONTACT.telHref}">${I.phone}${CONTACT.tel}</a><a class="contact-line" href="${CONTACT.waHref}">${I.wa}WhatsApp: ${CONTACT.wa}</a></div>
-      <div class="grid g-2 mt-32" style="gap:32px">
+      <div class="grid g-2 mt-32" style="gap:var(--space-32)">
         <div class="hours-card"><table class="table-rows num open-end"><caption class="label hours-title">Betreut <span class="hours-badge">Für alle</span></caption><tr><th scope="row">Mo–Fr</th><td>8–20 Uhr</td></tr><tr><th scope="row">Sa–So</th><td>8–13 Uhr</td></tr></table></div>
         <div class="hours-card"><table class="table-rows num open-end"><caption class="label hours-title">Training <span class="hours-badge members">Nur Mitglieder</span></caption><tr><th scope="row">Mo–Fr</th><td>7–23 Uhr</td></tr><tr><th scope="row">Sa–So</th><td>7–18 Uhr</td></tr></table></div>
       </div>${btns}
