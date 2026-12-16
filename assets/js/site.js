@@ -14,25 +14,28 @@
     street: "Dessauer Str. 9-10", city: "06366 Köthen",
     maps: "https://www.google.com/maps/search/?api=1&query=Alte+Fabrik+K%C3%B6then+Dessauer+Str.+9-10+06366+K%C3%B6then",
     insta: "https://www.instagram.com/fitness.alte.fabrik.koethen/",
-    mail: "", // TODO: E-Mail-Adresse des Studios eintragen
+    tiktok: "https://www.tiktok.com/@altefabrikkoethen",
+    fb: "https://www.facebook.com/Alte-Fabrik-K%C3%B6then-1382300192044990/",
+    mail: "alte.fabrik.koethen@gmail.com",
   };
   // main navigation: plain links or groups { t, items } shown as dropdowns
   const NAV = [
     { t: "Training", items: [
       ["Kurse & Kursplan", "kurse.html"], ["Freihantelbereich", "freihantelbereich.html"],
       ["Kardio", "kardio.html"], ["Ernährungsberatung", "ernaehrungsberatung.html"]] },
-    { t: "Gesundheit", items: [["Rehasport", "rehasport.html"], ["Alpha Cooling", "alpha-cooling.html"]] },
+    ["Alpha Cooling", "alpha-cooling.html"],
+    ["Rehasport", "rehasport.html"],
     ["Preise", "preise.html"],
-    ["Firmenfitness", "firmenfitness.html"],
+    ["Firmenfitness (BGM)", "firmenfitness.html"],
     ["Über uns", "ueber-uns.html"],
     ["Kontakt", "kontakt.html"],
   ];
   const FOOTNAV = [
     ["Startseite", "index.html"], ["Alpha Cooling", "alpha-cooling.html"], ["Rehasport", "rehasport.html"],
-    ["Kurse", "kurse.html"], ["Mitgliedschaft & Preise", "preise.html"], ["Firmenfitness", "firmenfitness.html"],
+    ["Mitgliedschaft & Preise", "preise.html"], ["Firmenfitness (BGM)", "firmenfitness.html"],
     ["Über uns", "ueber-uns.html"], ["Kontakt", "kontakt.html"],
   ];
-  const TRAINNAV = [["Freihantelbereich", "freihantelbereich.html"], ["Kardio", "kardio.html"], ["Ernährungsberatung", "ernaehrungsberatung.html"]];
+  const TRAINNAV = [["Kurse & Kursplan", "kurse.html"], ["Freihantelbereich", "freihantelbereich.html"], ["Kardio", "kardio.html"], ["Ernährungsberatung", "ernaehrungsberatung.html"]];
   const LEGAL = [["Impressum", "#impressum"], ["Datenschutz", "#datenschutz"], ["AGB", "#agb"]];
   // day: 0=Mo … 4=Fr · level 1 leicht, 2 mittel, 3 schwer
   const KURSE = [
@@ -67,21 +70,20 @@
     x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>',
     star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6.2 6.6.7-4.9 4.5 1.4 6.6L12 17.2l-6 3.3 1.4-6.6-4.9-4.5 6.6-.7z"/></svg>',
     info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 3h18v18H3z"/><path d="M12 11v6M12 7v1.5" stroke-linecap="square"/></svg>',
+    // Heroicons v2 (outline, 24px, MIT, heroicons.com)
+    hiBars: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>',
+    hiX: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/></svg>',
     ig: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.15" fill="currentColor" stroke="none"/></svg>',
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.5-6.5 11.5-6.5 11.5z"/><circle cx="12" cy="10" r="2.3"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.7-.3-3.9-1.1v6.1c0 3.4-2.6 5.6-5.6 5.6s-5.5-2.3-5.5-5.3c0-3.5 3.2-5.9 6.6-5.3v3.2c-1.6-.4-3.3.5-3.3 2.2 0 1.3 1 2.3 2.3 2.3 1.4 0 2.3-1 2.3-2.6V3z"/></svg>',
+    fb: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
   };
   window.AF_ICONS = I;
 
-  /* redrawn brand mark (from the facade sign) — replace with original vector file when available */
+  /* original Alte Fabrik logo (client file, transparent PNG 414 x 468). On dark backgrounds (light = true) it sits on a
+     paper-coloured square, because its blue "Fabrik" lettering is not readable on dark steel or graphite */
   function logo(light) {
-    const fab = light ? "#F1EDE4" : "#0D81C7";
-    const halo = light ? "#0F0E0D" : "#F1EDE4";
-    return `<svg viewBox="0 0 120 104" role="img" aria-label="Alte Fabrik Köthen">
-      <g stroke="#EBE20B" stroke-width="9" stroke-linecap="butt"><path d="M18 16 102 98"/><path d="M102 16 18 98"/></g>
-      <circle cx="60" cy="12" r="8" fill="none" stroke="#EBE20B" stroke-width="5"/>
-      <polygon points="60,22 106,76 14,76" fill="#0D81C7"/>
-      <text x="60" y="68" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="19" fill="#EBE20B">Alte</text>
-      <text x="60" y="97" text-anchor="middle" font-family="DM Sans, Arial, sans-serif" font-weight="700" font-size="19" fill="${fab}" stroke="${halo}" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Fabrik</text>
-    </svg>`;
+    return `<img class="af-logo${light ? " af-logo--plate" : ""}" src="assets/img/logo.png" width="414" height="468" alt="Alte Fabrik Köthen">`;
   }
   window.AF_LOGO = logo;
 
@@ -163,9 +165,14 @@
       <div class="nav-drop" id="nav-drop-${i}">${n.items.map(([t, h]) => `<a href="${h}"${cur(h)}>${t}</a>`).join("")}</div>
     </div>`
       : `<a class="nav-top" href="${n[1]}"${cur(n[1])}>${n[0]}</a>`).join("");
-    const sheetNav = `<a href="index.html"${cur("index.html")}>Startseite</a>` + NAV.map((n) => n.items
-      ? `<p class="sheet-group">${n.t}</p>${n.items.map(([t, h]) => `<a class="sub" href="${h}"${cur(h)}>${t}</a>`).join("")}`
-      : `<a href="${n[1]}"${cur(n[1])}>${n[0]}</a>`).join("");
+    const sheetNav = `<a href="index.html"${cur("index.html")}>Startseite</a>` + NAV.map((n, i) => {
+      if (!n.items) return `<a href="${n[1]}"${cur(n[1])}>${n[0]}</a>`;
+      const open = n.items.some(([, h]) => h === here);
+      return `<div class="sheet-acc${open ? " is-current" : ""}">
+      <button class="sheet-acc-btn" type="button" aria-expanded="${open}" aria-controls="sheet-sub-${i}">${n.t}${I.chev}</button>
+      <div class="sheet-sub" id="sheet-sub-${i}"${open ? "" : " hidden"}>${n.items.map(([t, h]) => `<a class="sub" href="${h}"${cur(h)}>${t}</a>`).join("")}</div>
+    </div>`;
+    }).join("");
     return `
 <a class="skip" href="#main">Zum Inhalt springen</a>
 <div class="topbar"><div class="wrap">
@@ -175,18 +182,17 @@
 <header class="site-header"><div class="wrap">
   <a class="brand" href="index.html" aria-label="Alte Fabrik Köthen, zur Startseite">${logo()}<span class="brand-txt"><b>Alte Fabrik</b><span>Köthen · seit 1996</span></span></a>
   <nav class="mainnav" aria-label="Hauptnavigation">${nav}</nav>
-  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>Menü</button>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet">${I.hiBars}<span class="menu-txt">Menü</span></button>
   <div class="header-cta">
     <a class="btn btn-secondary" href="alpha-cooling.html#termin">Alpha Cooling testen ${I.arrow}</a>
     <a class="btn btn-primary" href="probetraining.html">Probetraining ${I.arrow}</a>
   </div>
 </div></header>
 <div class="menu-sheet dark" id="menu-sheet" role="dialog" aria-modal="true" aria-label="Menü">
-  <div class="sheet-top"><a class="brand" href="index.html" style="border:0;padding-left:0" aria-label="Alte Fabrik Köthen, zur Startseite">${logo(true)}</a>
-  <button class="close" type="button">Menü schließen ${I.x.replace("<svg", '<svg width="20" height="20"')}</button></div>
+  <div class="sheet-top"><a class="brand" href="index.html" style="border:0;padding-left:0" aria-label="Alte Fabrik Köthen, zur Startseite">${logo()}</a>
+  <button class="close" type="button"><span class="menu-txt">Menü schließen</span>${I.hiX}</button></div>
   <nav aria-label="Hauptnavigation">${sheetNav}</nav>
-  <div class="sheet-meta">Tel.: <a href="${CONTACT.telHref}">${CONTACT.tel}</a> · WhatsApp: <a href="${CONTACT.waHref}">${CONTACT.wa}</a></div>
-  <div class="sheet-cta on-dark"><a class="btn btn-secondary" href="alpha-cooling.html#termin">Alpha Cooling testen ${I.arrow}</a><a class="btn btn-primary" href="probetraining.html">Probetraining ${I.arrow}</a></div>
+  <div class="sheet-cta on-dark"><a class="btn btn-primary" href="probetraining.html">Probetraining ${I.arrow}</a></div>
 </div>`;
   }
 
@@ -212,30 +218,36 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <div class="foot-top"><a class="foot-logo" href="index.html" aria-label="Alte Fabrik Köthen, zur Startseite">${logo(true)}</a>
-          <ul class="social" aria-label="Social Media">
-            <li><a href="${CONTACT.insta}" target="_blank" rel="noopener" aria-label="Instagram: @fitness.alte.fabrik.koethen (öffnet in neuem Tab)">${I.ig}</a></li>
-          </ul></div>
+        <a class="foot-logo" href="index.html" aria-label="Alte Fabrik Köthen, zur Startseite">${logo(true)}</a>
         <h2 class="mt-24">Alte Fabrik Köthen</h2>
         <p class="mt-8">Das Gesundheitsstudio für die ganze Familie</p>
-        <address class="mt-24" style="font-style:normal">${CONTACT.street}<br>${CONTACT.city}</address>
-        <ul class="foot-contact mt-12">
+        <ul class="social mt-24" aria-label="Social Media">
+          <li><a href="${CONTACT.insta}" target="_blank" rel="noopener" aria-label="Instagram: @fitness.alte.fabrik.koethen (öffnet in neuem Tab)">${I.ig}</a></li>
+          <li><a href="${CONTACT.tiktok}" target="_blank" rel="noopener" aria-label="TikTok: @altefabrikkoethen (öffnet in neuem Tab)">${I.tiktok}</a></li>
+          <li><a href="${CONTACT.fb}" target="_blank" rel="noopener" aria-label="Facebook: Alte Fabrik Köthen (öffnet in neuem Tab)">${I.fb}</a></li>
+        </ul>
+      </div>
+      <nav aria-label="Fußzeile"><h3>Seiten</h3><ul>${FOOTNAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></nav>
+      <div><h3>Training</h3><ul>${TRAINNAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
+      <div class="foot-kontakt"><h3>Kontakt</h3>
+        <ul class="foot-contact">
+          <li><a href="${CONTACT.maps}" target="_blank" rel="noopener" aria-label="Adresse: ${CONTACT.street}, ${CONTACT.city} (Google Maps, öffnet in neuem Tab)">${I.pin}<address>${CONTACT.street}<br>${CONTACT.city}</address></a></li>
           <li><a href="${CONTACT.telHref}" aria-label="Telefon: ${CONTACT.tel}">${I.phone}<span>${CONTACT.tel}</span></a></li>
           <li><a href="${CONTACT.waHref}" aria-label="WhatsApp: ${CONTACT.wa}">${I.wa}<span>${CONTACT.wa}</span></a></li>
           <li>${CONTACT.mail ? `<a href="mailto:${CONTACT.mail}" aria-label="E-Mail: ${CONTACT.mail}">${I.mail}<span>${CONTACT.mail}</span></a>` : `<span class="foot-ci">${I.mail}<span class="todo">[E-Mail-Adresse klären]</span></span>`}</li>
         </ul>
       </div>
-      <nav aria-label="Fußzeile"><h3>Seiten</h3><ul>${FOOTNAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></nav>
-      <div><h3>Training</h3><ul>${TRAINNAV.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>
-        <h3 class="mt-32">Rechtliches</h3><ul>${LEGAL.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></div>
-      <div>
-        <h3 class="hours-title">Betreut <span class="hours-badge">Für alle</span></h3>
-        <div class="hours"><div><span>Mo–Fr</span><span>8–20 Uhr</span></div><div><span>Sa–So</span><span>8–13 Uhr</span></div></div>
-        <h3 class="hours-title mt-24">Training <span class="hours-badge members">Nur Mitglieder</span></h3>
-        <div class="hours"><div><span>Mo–Fr</span><span>7–23 Uhr</span></div><div><span>Sa–So</span><span>7–18 Uhr</span></div></div>
+      <div class="foot-hours">
+        <div class="hours-box"><h3 class="hours-title">Betreut <span class="hours-badge">Für alle</span></h3>
+        <div class="hours"><div><span>Mo–Fr</span><span>8–20 Uhr</span></div><div><span>Sa–So</span><span>8–13 Uhr</span></div></div></div>
+        <div class="hours-box"><h3 class="hours-title">Training <span class="hours-badge members">Nur Mitglieder</span></h3>
+        <div class="hours"><div><span>Mo–Fr</span><span>7–23 Uhr</span></div><div><span>Sa–So</span><span>7–18 Uhr</span></div></div></div>
       </div>
     </div>
-    <div class="foot-bottom"><span>© ${new Date().getFullYear()} Alte Fabrik Köthen · seit 1996</span></div>
+    <div class="foot-bottom">
+      <nav class="foot-legal" aria-label="Rechtliches"><ul>${LEGAL.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul></nav>
+      <span class="foot-copy">© ${new Date().getFullYear()} Alte Fabrik Köthen · seit 1996</span>
+    </div>
   </div>
 </footer>`;
   }
@@ -257,24 +269,37 @@
     // data-exclude="A|B": leave courses out (kurse.html shows open courses only; back/health courses live on their own pages)
     const exclude = el.dataset.exclude ? el.dataset.exclude.split("|") : [];
     const BASE = KURSE.filter((k) => !exclude.includes(k[3]));
-    const today = (new Date().getDay() + 6) % 7;
     let cat = -1, sel = null;
     el.classList.add("kp");
     function render() {
       const names = cat >= 0 ? KAT[cat][1] : only;
       const list = names ? BASE.filter((k) => names.includes(k[3])) : BASE;
       const hasDay = (i) => list.some((k) => k[0] === i);
-      if (sel === null || !hasDay(sel)) sel = today < 5 && hasDay(today) ? today : [0, 1, 2, 3, 4].find(hasDay) ?? 0;
+      if (sel === null || !hasDay(sel)) sel = [0, 1, 2, 3, 4].find(hasDay) ?? 0; // always start with the first day that has courses
       const tabs = DAYS.slice(0, 5).map((d, i) => `<button type="button" role="tab" aria-selected="${i === sel}" data-day="${i}"${hasDay(i) ? "" : ' class="empty"'}>${DAYS_SHORT[i]}</button>`).join("");
-      const maxN = Math.max(1, ...DAYS.slice(0, 5).map((d, i) => list.filter((k) => k[0] === i).length));
+      // two blocks: morning (before 12 Uhr) and evening; within a block row n lines up across all days
+      const am = (k) => toMin(k[1]) < 720;
+      const perDay = DAYS.slice(0, 5).map((d, i) => list.filter((k) => k[0] === i));
+      const maxAM = Math.max(0, ...perDay.map((l) => l.filter(am).length));
+      const maxPM = Math.max(0, ...perDay.map((l) => l.filter((k) => !am(k)).length));
+      const maxN = Math.max(1, maxAM + maxPM);
+      const card = (k, cls) => `
+        <li class="kp-item lv-${k[4]}${cls}"><div class="kp-card">
+          <span class="time">${k[1]}–${k[2]}</span>
+          <span class="lvl"><span class="gauge" data-l="${k[4]}" aria-hidden="true"><i></i><i></i><i></i></span>${LEVEL[k[4]]}</span>
+          <span class="name">${k[3]}</span>${k[5] ? '<span class="pre">Nur mit Voranmeldung</span>' : ""}</div></li>`;
+      const gap = (cls) => `<li class="kp-item kp-gap${cls}" aria-hidden="true"></li>`;
+      const block = (items, rows, first) => Array.from({ length: rows }, (_, n) => {
+        const cls = (first && n === 0 ? " pm-start" : "") + (n === rows - 1 && first ? " last-row" : "");
+        return items[n] ? card(items[n], cls) : gap(cls);
+      }).join("");
       const days = DAYS.slice(0, 5).map((d, i) => {
-        const mine = list.filter((k) => k[0] === i);
-        const items = mine.length ? mine.map((k, n) => `
-        <li class="kp-item${n === maxN - 1 ? " last-row" : ""}"><span class="name">${k[3]}</span><span class="time">${k[1]}–${k[2]}</span>
-        <span class="meta"><span class="lvl"><span class="gauge" data-l="${k[4]}" aria-hidden="true"><i></i><i></i><i></i></span>${LEVEL[k[4]]}</span>${k[5] ? '<span class="pre">Anmeldung nötig</span>' : ""}</span></li>`).join("")
-          : `<li class="kp-item kp-none${maxN === 1 ? " last-row" : ""}">Kein passender Kurs</li>`;
-        return `<div class="kp-day${i === today ? " is-today" : ""}${i === sel ? " show" : ""}" role="tabpanel" data-panel="${i}">
-        <h3><span class="label">${d}</span>${i === today ? '<span class="today">Heute</span>' : ""}</h3><ul>${items}</ul></div>`;
+        const mine = perDay[i];
+        const items = mine.length
+          ? block(mine.filter(am), maxAM, false) + block(mine.filter((k) => !am(k)), maxPM, maxAM > 0)
+          : `<li class="kp-item kp-none">Kein passender Kurs</li>` + gap("").repeat(maxN - 1);
+        return `<div class="kp-day${i === sel ? " show" : ""}" role="tabpanel" data-panel="${i}">
+        <h3><span class="label">${d}</span></h3><ul>${items}</ul></div>`;
       }).join("");
       const chips = withFilters ? `<div class="kp-filter" role="group" aria-label="Kursart">${[["Alle Kurse", BASE.length], ...KAT.map(([n, l]) => [n, BASE.filter((k) => l.includes(k[3])).length])]
         .map(([n, c], i) => c ? `<button type="button" data-cat="${i - 1}" aria-pressed="${i - 1 === cat}">${n} <span class="c">${c}</span></button>` : "").join("")}</div>` : "";
@@ -372,7 +397,7 @@
   function booking(el, type, preset) {
     const C = BK[type], E = ERR[C.you], id = `bk${++bkCount}`, ihr = C.you === "ihr";
     const now = new Date(); now.setHours(0, 0, 0, 0);
-    const S = { step: 0, who: null, kind: preset || null, day: null, time: null, view: new Date(now.getFullYear(), now.getMonth(), 1), reason: "", talk: "Beratungsgespräch am Telefon", consent: false, f: {} };
+    const S = { step: 0, who: null, kind: preset || null, day: null, time: null, view: new Date(now.getFullYear(), now.getMonth(), 1), reason: "", talk: "Beratungsgespräch am Telefon", consent: false, via: "email", f: {} };
     // few, full steps: what (Probetraining only) → when (day + time on one screen) → who (+ consent)
     const STEPS = type === "probe" ? [["setup", "Dein Training"], ["slot", "Termin"], ["contact", ihr ? "Eure Daten" : "Deine Daten"]]
                                    : [["slot", "Termin"], ["contact", ihr ? "Eure Daten" : "Deine Daten"]];
@@ -436,7 +461,7 @@
       const groups = [["Vormittag", (t) => hr(t) < 12], ["Nachmittag", (t) => hr(t) >= 12 && hr(t) < 17], ["Abend", (t) => hr(t) >= 17]]
         .map(([n, f]) => [n, list.filter(f)]).filter(([, l]) => l.length);
       const html = groups.map(([n, l]) => `<div class="slot-group"><p class="slot-label">${n}</p><div class="slots" role="group" aria-label="${n}">${l.map(btn).join("")}</div></div>`).join("");
-      return `<p class="bk-sub">Freie Zeiten am <b>${fmtDay(S.day)}</b></p><p class="hint">${hintTime()}</p>${html}`;
+      return `<p class="bk-sub">Freie Zeiten am <b>${fmtDay(S.day)}</b></p>${html}<p class="hint bk-times-note">${hintTime()}</p>`;  // times first, the long opening-hours note after them
     }
     const field = (name, label, type2 = "text", req = true, extra = "") => `
       <div class="field" data-field="${name}"><label for="${id}-${name}">${label}${req ? "" : ' <span class="opt">optional</span>'}</label>
@@ -451,7 +476,7 @@
     }
     function stepSlot() {
       return `<div class="bk-slot"><div><p class="bk-q">Tag wählen</p>${calendar()}<span class="err-msg" data-err="day"></span></div>
-        <div class="bk-times${S.day ? "" : " is-off"}"><p class="bk-q">Uhrzeit wählen</p>${slots()}<span class="err-msg" data-err="time"></span></div></div>`;
+        <div class="bk-times${S.day ? "" : " is-off"}${S.day && !S.time ? " needs-time" : ""}"><p class="bk-q">Uhrzeit wählen</p>${slots()}<span class="err-msg" data-err="time"></span></div></div>`;
     }
     function stepContact() {
       const recap = `<div class="bk-recap"><div><p class="label muted">${ihr ? "Euer" : "Dein"} Wunschtermin</p><p class="mt-8">${summary()}</p></div></div>`;
@@ -461,8 +486,12 @@
           <div class="field-grid"><div class="field"><label for="${id}-talk">Gesprächsart</label><select id="${id}-talk" data-talk><option${S.talk === "Beratungsgespräch am Telefon" ? " selected" : ""}>Beratungsgespräch am Telefon</option><option${S.talk === "Videocall per Google Meet" ? " selected" : ""}>Videocall per Google Meet</option></select></div></div>
           <div class="field"><label for="${id}-msg">Gibt es noch etwas, das wir wissen sollten? <span class="opt">optional</span></label><textarea id="${id}-msg" name="msg" placeholder="z. B. Anzahl der Mitarbeitenden oder Schichtzeiten">${esc(S.f.msg || "")}</textarea></div>`;
       } else {
-        // one row on desktop: name, e-mail (required, we confirm by mail), phone (optional)
-        h = `<div class="field-grid fg-3">${field("name", "Name") + field("email", "E-Mail-Adresse", "email") + field("tel", "Telefon", "tel", false, 'placeholder="für Rückfragen"')}</div>`;
+        // name, then the person picks how we confirm: one switch, one field (e-mail or phone)
+        const via = (v, t) => `<label class="via-opt"><input type="radio" name="${id}-via" value="${v}" data-via${S.via === v ? " checked" : ""}><span>${t}</span></label>`;
+        h = `<div class="field-grid fg-via">${field("name", "Name")}
+          <div class="field via-field"><fieldset class="via"><legend>Bestätigung per</legend>
+            <div class="via-switch">${via("email", "E-Mail") + via("tel", "Telefon")}</div></fieldset>
+            <div class="via-input">${S.via === "tel" ? field("tel", "Telefonnummer", "tel", true, 'inputmode="tel" placeholder="Telefonnummer mit Vorwahl"') : field("email", "E-Mail-Adresse", "email", true, 'placeholder="E-Mail-Adresse"')}</div></div></div>`;
         if (type === "alpha") {
           h += `<div class="field" data-field="reason"><label for="${id}-reason">Termingrund</label><select id="${id}-reason" data-reason required><option value="" disabled hidden${S.reason ? "" : " selected"}>Bitte auswählen</option>
             ${["Beratungstermin", "Anwendung buchen"].map((o) => `<option${S.reason === o ? " selected" : ""}>${o}</option>`).join("")}</select><span class="err-msg"></span></div>`;
@@ -494,7 +523,7 @@
       const inp = f && $("input:not([type=hidden]),select,.dd-btn", f); if (inp) { inp.setAttribute("aria-invalid", !!msg); if (msg) inp.setAttribute("aria-describedby", sp.id || ""); }
       return !msg;
     }
-    function readFields() { $$("input[name],textarea[name]", el).forEach((i) => (S.f[i.name] = i.value.trim())); const c = $("[data-consent]", el); if (c) S.consent = c.checked; }
+    function readFields() { $$("input[name]:not([type=radio]),textarea[name]", el).forEach((i) => (S.f[i.name] = i.value.trim())); const c = $("[data-consent]", el); if (c) S.consent = c.checked; }
     function validate() {
       const k = key_();
       if (k === "setup") { const a = setErr("who", S.who ? "" : "Bitte wähle aus, ob du alleine oder zu zweit kommst."); const b = setErr("kind", S.kind ? "" : "Bitte wähle aus, was du möchtest."); if (!(a && b)) $(".err .dd-btn", el)?.focus(); return a && b; }
@@ -502,10 +531,9 @@
       readFields();
       let ok = setErr("name", S.f.name ? "" : E.name);
       if (type === "bgm") ok = setErr("company", S.f.company ? "" : "Bitte den Firmennamen eingeben.") && ok;
-      const needEmail = true, needTel = type === "bgm";
+      const needEmail = type === "bgm" || S.via === "email", needTel = type === "bgm" || S.via === "tel";
       if (needEmail) ok = setErr("email", !S.f.email ? E.email : emailErr(S.f.email)) && ok;
       if (needTel) ok = setErr("tel", !S.f.tel ? E.tel : telErr(S.f.tel)) && ok;
-      if (!needTel && S.f.tel && /[^\d\s+/]/.test(S.f.tel)) ok = setErr("tel", telErr(S.f.tel)) && ok;
       if (type === "alpha") ok = setErr("reason", S.reason ? "" : "Bitte wähle einen Termingrund aus.") && ok;
       ok = setErr("consent", S.consent ? "" : (ihr ? "Bitte bestätigt den Datenschutzhinweis, damit wir die Anfrage bearbeiten dürfen." : "Bitte bestätige den Datenschutzhinweis, damit wir deine Anfrage bearbeiten dürfen.")) && ok;
       if (!ok) { const f = $(".err input:not([type=hidden]), .err select, .err .dd-btn", el); if (f) f.focus(); }
@@ -517,7 +545,7 @@
       setTimeout(() => {
         const first = esc((S.f.name || "").split(" ")[0]);
         const mail = esc(S.f.email || "");
-        const conf = ihr ? `Die Bestätigung bekommt ihr per E&#8209;Mail${mail ? ` an <b>${mail}</b>` : ""}.` : `Die Bestätigung bekommst du per E&#8209;Mail${mail ? ` an <b>${mail}</b>` : ""}.`;
+        const conf = type !== "bgm" && S.via === "tel" ? `Zur Bestätigung ${ihr ? "rufen wir euch" : "rufen wir dich"} an unter <b>${esc(S.f.tel || "")}</b>.` : ihr ? `Die Bestätigung bekommt ihr per E&#8209;Mail${mail ? ` an <b>${mail}</b>` : ""}.` : `Die Bestätigung bekommst du per E&#8209;Mail${mail ? ` an <b>${mail}</b>` : ""}.`;
         const NEXT = {
           probe: [conf, "Bring Sportkleidung, saubere Hallenschuhe, ein Handtuch und etwas zu trinken mit.", "Melde dich vor Ort am Empfang. Wir zeigen dir alles."],
           alpha: [conf, "Melde dich vor Ort am Empfang. Eine Anwendung dauert etwa 30 Minuten."],
@@ -552,7 +580,7 @@
       if (t.dataset.cal) { S.view = new Date(S.view.getFullYear(), S.view.getMonth() + Number(t.dataset.cal), 1); render(); $(`[data-cal="${t.dataset.cal}"]`, el)?.focus(); return; }
       if (t.dataset.date) {
         const [y, m, d] = t.dataset.date.split("-").map(Number); S.day = new Date(y, m, d); S.time = null; render(); $(`[data-date="${t.dataset.date}"]`, el)?.focus();
-        const tm = $(".bk-times", el); if (tm && matchMedia("(max-width: 899px)").matches) tm.scrollIntoView({ behavior: "smooth", block: "start" });
+        const tm = $(".bk-times", el); const bs = $(".bk-slot", el); if (tm && bs && getComputedStyle(bs).gridTemplateColumns.trim().split(/\s+/).length === 1) tm.scrollIntoView({ behavior: "smooth", block: "start" });
         return;
       }
       if (t.dataset.time) { S.time = t.dataset.time; render(); $(`[data-time="${t.dataset.time}"]`, el)?.focus(); return; }
@@ -570,6 +598,7 @@
     el.addEventListener("change", (e) => {
       if (e.target.matches("[data-reason]")) { S.reason = e.target.value; }
       if (e.target.matches("[data-talk]")) { S.talk = e.target.value; }
+      if (e.target.matches("[data-via]")) { readFields(); S.via = e.target.value; render(); $(`[data-via][value="${S.via}"]`, el)?.focus(); return; }
       if (e.target.matches("[data-consent]")) { S.consent = e.target.checked; if (S.consent) setErr("consent", ""); }
     });
     render();
@@ -669,7 +698,7 @@
     kursplan: () => ({ title: "Kursplan", cls: "wide", html: `<div data-kursplan></div>` }),
     preise: () => ({ title: "Mitgliedschaft & Preise", cls: "wide", html: '<iframe class="embed" src="preise.html?embed=1" title="Mitgliedschaft & Preise"></iframe>' }),
     video: (t) => ({ title: t.dataset.title || "Video", cls: "wide video", html: `<video controls playsinline preload="metadata" poster="${t.dataset.poster || ""}" style="width:100%;max-height:78vh;background:#000"><source src="${t.dataset.src}" type="video/mp4"></video>
-      <p class="cell small" style="color:#CFC9BD">Falls das Video nicht startet: Datei <code>${t.dataset.src}</code> ablegen (liegt im Drive-Ordner „Bilder/videos“).</p>` }),
+      <p class="cell small" style="color:#C3CBD2">Falls das Video nicht startet: Datei <code>${t.dataset.src}</code> ablegen (liegt im Drive-Ordner „Bilder/videos“).</p>` }),
   };
   let lastFocus = null;
   function openModal(kind, trigger) {
@@ -692,80 +721,110 @@
   /* ---------------------------------------------------------- shared content blocks */
   const BLOCKS = {
     membership(el) {
-      const idx = el.dataset.idx || "", title = el.dataset.title || "Werde Teil der Alten Fabrik", intro = el.dataset.intro || "";
-      return `<section class="band frame-box" aria-labelledby="mem-h">
+      const title = el.dataset.title || "Werde Teil der Alten Fabrik", intro = el.dataset.intro || "";
+      const details = el.dataset.details !== "off";
+      const anchor = el.dataset.offersAnchor ? ` id="${el.dataset.offersAnchor}"` : "";
+      // Heroicons v2 outline paths (MIT, heroicons.com); "|" separates several paths of one icon
+      const hi = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${d.split("|").map((x) => `<path stroke-linecap="round" stroke-linejoin="round" d="${x}"/>`).join("")}</svg>`;
+      const IC = {
+        plan: "M15.666 3.888A2.25 2.25 0 0 0 13.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 0 1-.75.75H9a.75.75 0 0 1-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 0 1-2.25 2.25H6.75A2.25 2.25 0 0 1 4.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 0 1 1.927-.184",
+        chart: "M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z",
+        cal: "M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5",
+        clock: "M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z",
+        user: "M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z",
+        fire: "M15.362 5.214A8.252 8.252 0 0 1 12 21 8.25 8.25 0 0 1 6.038 7.047 8.287 8.287 0 0 0 9 9.601a8.983 8.983 0 0 1 3.361-6.867 8.21 8.21 0 0 0 3 2.48Z|M12 18a3.75 3.75 0 0 0 .495-7.468 5.99 5.99 0 0 0-1.925 3.547 5.975 5.975 0 0 1-2.133-1.001A3.75 3.75 0 0 0 12 18Z",
+        drink: "M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5",
+        wifi: "M8.288 15.038a5.25 5.25 0 0 1 7.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 0 1 1.06 0Z",
+        pin: "M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z|M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z",
+      };
+      // only these six (client decision): no courses, team hours or sauna in this list
+      const incl = [
+        ["plan", "Regelmäßige Trainingsplanerstellung und Ernährungsberatung"],
+        ["chart", "Körperanalysen alle 3 Monate, damit dein Fortschritt greifbar wird"],
+        ["clock", "Mit Mitgliedsband Zugang: Mo–Fr 7–23 Uhr, Sa/So 7–18 Uhr"],
+        ["drink", "Getränkeflat: Füll deinen Shaker so oft auf, wie du willst"],
+        ["wifi", "Kostenloses WLAN"],
+        ["pin", "Kostenlose Parkplätze direkt vor dem Studio"],
+      ];
+      const tariff = (term, price, note) => `<div class="mt-tariff"><h3 class="mt-term">${term}</h3><p class="mt-price num">${price}</p><p class="mt-per">im Monat</p>${note ? `<p class="mt-note">${note}</p>` : ""}</div>`;
+      return `<section class="band" aria-labelledby="mem-h">
   <div class="wrap">
     <div class="section-head"><div><h2 id="mem-h">${title}</h2></div>
       <div><p class="measure">${intro || "Zwei Laufzeiten und ein Tarif für Schüler und Studenten."}</p></div></div>
-    <div class="tariffs">
-      <div class="tariff"><div class="tariff-top"><h3 class="label muted">Schüler & Studenten</h3><span class="term">12 Monate</span></div><p class="price num">44,90 €<small>im Monat</small></p></div>
-      <div class="tariff"><div class="tariff-top"><h3 class="label muted">Standard</h3><span class="term">12 Monate</span></div><p class="price num">69,90 €<small>im Monat</small></p></div>
-      <div class="tariff featured"><div class="tariff-top"><h3 class="label" style="color:var(--yellow)">Günstigster Monatsbeitrag</h3><span class="term">24 Monate</span></div><p class="price num">59,90 €<small>im Monat</small></p></div>
-    </div>
-    <div class="grid g-53 ruled" style="border-top:var(--line) solid var(--rule)">
-      <div class="cell-lg"><h3 class="h3">In allen Tarifen enthalten ist:</h3>
-        <ul class="diamonds plain mt-16 measure">
-          <li>Regelmäßige Trainingsplanerstellung und Ernährungsberatung</li>
-          <li>Körperanalyse alle 3 Monate</li>
-          <li>Alle Kurse inklusive: Rückenschule, Yoga, Qigong und mehr</li>
-          <li>Zugang mit Mitgliedsband: Mo–Fr 7–23 Uhr, Sa/So 7–18 Uhr</li>
-          <li>Betreuung durch das Team: Mo–Fr 8–20 Uhr, Sa/So 8–13 Uhr</li>
-          <li>Finnische Sauna mit Ruheraum</li>
-          <li>Getränkeflat</li>
-          <li>Kostenloses WLAN</li>
-          <li>Kostenlose Parkplätze vor der Tür</li>
-        </ul></div>
-      <div class="cell-lg stack-between">
-        <p class="mem-fee">Bei Vertragsbeginn zahlst du einmalig eine Aufnahmegebühr von 98&nbsp;€, für Schüler und Studenten 49&nbsp;€.</p>
-        <a class="btn btn-primary btn-lg" href="probetraining.html">Probetraining vereinbaren ${I.arrow}</a>
+    <div class="mt">
+      <div class="mt-main">
+        <div class="mt-tariffs">
+          ${tariff("12 Monate", "44,90&nbsp;€", "* Für Schüler und Studenten")}
+          ${tariff("12 Monate", "69,90&nbsp;€", "")}
+          ${tariff("24 Monate", "59,90&nbsp;€", "")}
+        </div>
+        <p class="mt-fee">Einmalige Aufnahmegebühr: 98&nbsp;€, für Schüler und Studenten 49&nbsp;€</p>
+        <h3 class="mt-h">In allen Tarifen enthalten ist:</h3>
+        <ul class="mt-incl">${incl.map(([i, t]) => `<li>${hi(IC[i])}<span>${t}</span></li>`).join("")}</ul>
+        <div class="mt-cta"><a class="btn btn-primary btn-lg" href="probetraining.html">Probetraining vereinbaren ${I.arrow}</a>${details ? `<a class="mt-link" href="preise.html">Alle Details zur Mitgliedschaft ${I.ext}</a>` : ""}</div>
+        <p class="mt-apps">Du hast Wellpass oder die Epassi-App über deinen Arbeitgeber? Dann trainierst du auch bei uns, Check-in einfach über die App.</p>
       </div>
+      <aside class="mt-deals dark"${anchor} aria-label="Aktionen">
+        <div class="mt-deal">
+          <p class="mt-deal-k">Wechsel zu uns, ohne doppelt zu zahlen</p>
+          <h3 class="mt-deal-t">Bis zu 6 Monate beitragsfrei trainieren</h3>
+          <p class="mt-cond">* Bedingung: Abschluss einer 12- oder 24-Monats-Mitgliedschaft und gültige Kündigungsbestätigung deines alten Studios. Du trainierst die restlichen Monate deines alten Vertrags kostenlos bei uns, bis zu 6 Monate.</p>
+          <p class="mt-cond">** Mitglieder werben Mitglieder: Bring Freunde und Bekannte mit. Für jedes geworbene Mitglied erhältst du einen Gutschein im Wert von bis zu 49&nbsp;€.</p>
+        </div>
+      </aside>
     </div>
   </div>
-</section>
-${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
+</section>`;
     },
-    // Sauna hours: one component, open days only (closed days are left out on purpose)
+    // Sauna hours: the whole week, one row per day, day left, times right (closed days shown too)
     sauna(el) {
-      const W = [["Mo", "Montag", ["10:00–14:00", "17:30–19:30"]], ["Di", "Dienstag", ["9:30–12:00", "17:30–19:30"], "women"],
-        ["Fr", "Freitag", ["16:00–19:30"]], ["Sa", "Samstag", ["10:00–13:00"]]];
-      const rows = W.map(([d, long, slots, women]) => `<li><abbr title="${long}">${d}</abbr><div class="slots-row">${slots.map((t) => `<span class="slot">${t}</span>`).join("")}<span class="sr-only"> Uhr</span>${women ? `<span class="hours-badge members sauna-women">${I.female}Nur Frauen</span>` : ""}</div></li>`).join("");
+      const W = [["Mo", "Montag", "10:00–14:00 & 17:30–19:30 Uhr"],
+        ["Di", "Dienstag", "9:30–12:00 & 17:30–19:30 Uhr", "Frauensauna"],
+        ["Mi und Do", "Mittwoch und Donnerstag", ""],
+        ["Fr", "Freitag", "16:00–19:30 Uhr"],
+        ["Sa", "Samstag", "10:00–13:00 Uhr"],
+        ["So", "Sonntag", ""]];
+      const rows = W.map(([d, long, t, note]) => `<li${t ? "" : ' class="is-closed"'}><span class="sw-day"><abbr title="${long}">${d}</abbr>${note ? ` <span class="sw-note">(${note})</span>` : ""}</span><span class="sw-time">${t || "geschlossen"}</span></li>`).join("");
       return `<ul class="sauna-week ${el.dataset.class || ""}" aria-label="Saunazeiten">${rows}</ul>`;
     },
-    // Sauna section: photo + intro + opening hours. Same on homepage and Preise.
+    // Sauna section: the photo fills the band, a dark panel in the middle carries text and hours.
+    // Same on homepage and Preise.
     saunaSection() {
-      return `<section class="band paper-2" aria-labelledby="sauna-h">
-    <div class="wrap feature">
-      <div class="photo fill ch-br" data-reveal><img src="assets/img/sauna.jpg" alt="Finnische Sauna mit Ruheraum und Liegen" loading="lazy"></div>
-      <div class="cell-lg stack-between">
-        <div>
-          <h2 id="sauna-h">Erst trainieren, dann Sauna</h2>
-          <p class="mt-24 measure">Finnische Sauna mit Ruheraum, inklusive für alle Mitglieder. Aufgüsse machst du selbst, so oft du willst.</p>
-        </div>
-        <div class="measure"><p class="label">Unsere Saunazeiten</p>
-        ${BLOCKS.sauna({ dataset: {} })}</div>
-      </div>
+      return `<section class="band sauna-band" aria-labelledby="sauna-h">
+    <div class="sauna-photo photo"><img src="assets/img/sauna.jpg" alt="Finnische Sauna mit Ruheraum und Liegen" loading="lazy"></div>
+    <div class="sauna-panel">
+      <h2 id="sauna-h" class="h2">Erst trainieren, dann entspannen in unserer Sauna</h2>
+      <p class="mt-24 measure">Finnische Sauna mit Ruheraum, inklusive für alle Mitglieder. Aufgüsse machst du selbst, so oft du willst.</p>
+      <p class="label sauna-label">Unsere Saunazeiten</p>
+      ${BLOCKS.sauna({ dataset: {} })}
     </div>
   </section>`;
     },
     // Alpha Cooling prices: one list, used on Preise (extras) and on the Alpha Cooling page
     // Google reviews: one component, used on the homepage and on the Alpha Cooling page (no second, made-up review section)
     reviews() {
-      return `<section class="band frame-box" aria-labelledby="rev-h">
+      // [text, name, when]. The first 6 show as a 3 × 2 grid, the rest open with "Mehr Bewertungen anzeigen"
+      const R = [
+        ["Alle Trainer haben ein offenes Ohr für Sorgen und Probleme. […] Ich fühl mich dort gut aufgehoben.", "Ulrike G.", "vor 2 Jahren"],
+        ["Familiär und alles zu fairen Preisen. Ich bin seit Jahren sehr zufrieden.", "Tobias B.", "vor 7 Jahren"],
+        ["Sehr zu empfehlen. Das Team ist super nett und kompetent. Ich geh gern dort hin und würde es jederzeit weiterempfehlen", "Brina F.", "vor 9 Jahren"],
+        ["Tolles Studio und sehr kompetente und freundliche Trainer!", "Selina W.", "vor 2 Jahren"],
+        ["familiäre, lockere Atmosphäre, fühle mich sehr wohl dort", "Steffi S.", "vor 7 Jahren"],
+        ["Super Fitnessstudio, tolle Trainer, man fühlt sich mega wohl kann es nur empfehlen egal welches Alter es ist für jeden was dabei", "Alisa M.-H.", "vor 6 Jahren"],
+        ["Sehr gutes Studio, top ausgestattet mit freundlichem und kompetenten Personal, familiäre Stimmung, wo man sich wohl fühlt", "Chrissy D.", "vor 4 Jahren"],
+        ["Schönes kleines Fitnessstudio. Ganz liebe Trainer, alles was man braucht und ein fairer Preis.", "Frau Kohli", "vor 2 Jahren"],
+      ];
+      const SHOW = 6;
+      const cards = R.map(([t, n, w], i) => `<figure class="review"${i >= SHOW ? " hidden" : ""}><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><blockquote>${t}</blockquote><figcaption><p class="review-meta"><b>${n}</b><span>Google-Bewertung · ${w}</span></p></figcaption></figure>`).join("");
+      const more = R.length > SHOW
+        ? `<button class="btn btn-secondary" type="button" data-reviews-more aria-controls="rev-grid">Mehr Bewertungen anzeigen ${I.arrow}</button>`
+        : `<a class="btn btn-secondary" href="${CONTACT.maps}" target="_blank" rel="noopener">Alle Bewertungen auf Google ${I.arrow}</a>`;
+      return `<section class="band" aria-labelledby="rev-h">
     <div class="wrap">
       <div class="cell-lg reviews-head"><h2 id="rev-h">Das sagen unsere Mitglieder</h2>
-        <div class="reviews-side">
-        <div class="rating"><span class="rating-num num">4,7</span><span><span class="stars" data-stars="4.7" role="img" aria-label="4,7 von 5 Sternen"></span><span class="small muted rating-src">aus über 160 Google-Bewertungen</span></span></div>
-        <div class="arrows"><button type="button" data-scroll="rev-track" data-dir="-1" aria-label="Vorherige Bewertung" data-icon="arrowL"></button><button type="button" data-scroll="rev-track" data-dir="1" aria-label="Nächste Bewertung" data-icon="arrow"></button></div></div></div>
-      <div class="reviews-track" id="rev-track" tabindex="0" aria-label="Bewertungen, horizontal scrollbar">
-        <figure class="review"><blockquote>Alle Trainer haben ein offenes Ohr für Sorgen und Probleme. […] Ich fühl mich dort gut aufgehoben.</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Ulrike G.</b><span>Google-Bewertung · vor 2 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>Familiär und alles zu fairen Preisen. Ich bin seit Jahren sehr zufrieden.</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Tobias B.</b><span>Google-Bewertung · vor 7 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>Sehr zu empfehlen. Das Team ist super nett und kompetent. Ich geh gern dort hin und würde es jederzeit weiterempfehlen</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Brina F.</b><span>Google-Bewertung · vor 9 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>Tolles Studio und sehr kompetente und freundliche Trainer!</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Selina W.</b><span>Google-Bewertung · vor 2 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>familiäre, lockere Atmosphäre, fühle mich sehr wohl dort</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Steffi S.</b><span>Google-Bewertung · vor 7 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>Super Fitnessstudio, tolle Trainer, man fühlt sich mega wohl kann es nur empfehlen egal welches Alter es ist für jeden was dabei</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Alisa M.-H.</b><span>Google-Bewertung · vor 6 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>Sehr gutes Studio, top ausgestattet mit freundlichem und kompetenten Personal, familiäre Stimmung, wo man sich wohl fühlt</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Chrissy D.</b><span>Google-Bewertung · vor 4 Jahren</span></p></figcaption></figure>
-        <figure class="review"><blockquote>Schönes kleines Fitnessstudio. Ganz liebe Trainer, alles was man braucht und ein fairer Preis.</blockquote><figcaption><span class="stars" data-stars role="img" aria-label="5 von 5 Sternen"></span><p class="review-meta"><b>Frau Kohli</b><span>Google-Bewertung · vor 2 Jahren</span></p></figcaption></figure>
-      </div>
+        <div class="rating"><span class="rating-num num">4,7</span><span><span class="stars" data-stars="4.7" role="img" aria-label="4,7 von 5 Sternen"></span><span class="small muted rating-src">aus über 160 Google-Bewertungen</span></span></div></div>
+      <div class="reviews-grid" id="rev-grid">${cards}</div>
+      <div class="reviews-more">${more}</div>
     </div>
   </section>`;
     },
@@ -823,24 +882,52 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
 </section>`;
     },
     bgm(el) {
-      const kurse = el.dataset.variant === "kurse", idx = el.dataset.idx || "";
-      const cta = `<a class="btn btn-primary" href="erstgespraech.html">BGM-Angebot anfragen ${I.arrow}</a>`;
-      // homepage/kurse teaser: hook, four key numbers, one contact – details live on firmenfitness.html
-      return `<section class="band frame-h bgm-teaser" aria-labelledby="bgm-h">
-  <div class="wrap">
-    <div class="grid g-53 ruled bgm-top">
-      <div class="cell-lg"><h2 id="bgm-h">${el.dataset.title || "Vorteile für Unternehmen"}</h2>
-        <p class="mt-16 measure">Günstigere Mitgliedschaften für dein Team. Gesünder für die Leute, steuerlich gut fürs Unternehmen.</p>
-        <div class="btn-row mt-32">${cta}<a class="btn btn-secondary" href="firmenfitness.html">Alle Details ${I.arrow}</a></div></div>
-      <div class="cell-lg bgm-contact">
-        <div class="photo bgm-photo"><img src="assets/img/charis.jpg" alt="Charis Mansfeld-Römer, Ansprechpartnerin für BGM" loading="lazy"></div>
-        <div><p class="label muted">Deine Ansprechpartnerin</p><p class="h4 mt-8">Charis Mansfeld-Römer</p><p class="small muted mt-8">Leitung Gesundheitsmanagement</p></div></div>
+      // homepage/kurse: "Vorteile für Unternehmen" after the Claude Design section: intro + contact card,
+      // a dark focus tile (health insurers) next to the tax card and two smaller benefit cards
+      const ic = (d) => `<span class="bv-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+      const EURO = '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 10.8h6M7 13.4h6"/>';
+      const TAG = '<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.4"/>';
+      const HEART = '<path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.6 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/><path d="M7.5 12.5h2.2l1.3-2.3 2 4 1.3-1.7h2.2"/>';
+      const SHIELD = '<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M12 8.5v7M8.5 12h7"/>';
+      const KK = [["Bonus für betriebliche Gesundheitsförderung", "Je nach Kasse für dein Unternehmen und für deine Mitarbeitenden."],
+        ["Bonusprogramme", "Viele Kassen belohnen regelmäßiges Training mit Punkten oder Prämien."],
+        ["Rehasport auf ärztliche Verordnung", "Die Kosten trägt nach Genehmigung die Krankenkasse."],
+        ["Zertifizierte Präventionskurse", "Die Krankenkasse erstattet die Kursgebühr ganz oder teilweise, je nach Kasse."]];
+      return `<section class="band bgm-v" aria-labelledby="bgm-h">
+  <div class="wrap bv-wrap">
+    <div class="bv-top">
+      <div><h2 id="bgm-h">${el.dataset.title || "Vorteile für Unternehmen"}</h2>
+        <p class="mt-24 measure bv-lead">Mit betrieblichem Gesundheitsmanagement (BGM) bekommen deine Mitarbeitenden günstigere Mitgliedschaften bei uns. Das stärkt die Gesundheit deines Teams und kann sich für dein Unternehmen steuerlich lohnen.</p></div>
+      <aside class="bv-contact" aria-label="Ansprechpartnerin für BGM">
+        <div class="bv-person"><img src="assets/img/charis.jpg" alt="Charis Mansfeld-Römer, Ansprechpartnerin für BGM" loading="lazy">
+          <div><p class="bv-name">Charis Mansfeld-Römer</p><p class="bv-qual">Fitnessfachwirtin B.Sc. und Ernährungsberaterin DGE</p><p class="bv-role">Leitung Betriebliches Gesundheitsmanagement</p></div></div>
+        <a class="btn btn-primary btn-lg bv-cta" href="erstgespraech.html">BGM-Angebot anfragen ${I.arrow}</a>
+        <a class="bv-more" href="firmenfitness.html">Mehr zu unserem BGM-Angebot erfahren ${I.arrow}</a>
+      </aside>
     </div>
-    <ul class="grid g-4 ruled on-dark bgm-facts">
-      <li class="cell"><p class="fig"><span class="fig-pre">bis</span>50&nbsp;€</p><p class="small">im Monat steuer- und abgabenfrei als Sachbezug</p></li>
-      <li class="cell"><p class="fig"><span class="fig-pre">ab</span>9&nbsp;€</p><p class="small">zahlen deine Mitarbeitenden im Monat</p></li>
-      <li class="cell"><p class="fig"><span class="fig-pre">bis</span>600&nbsp;€</p><p class="small">pro Person und Jahr steuerfrei für Präventionskurse</p></li>
-      <li class="cell"><p class="fig"><span class="fig-pre">Krankheitstage</span>14,6</p><p class="small">pro Person in Deutschland 2025</p></li>
+    <ul class="bv-grid" role="list">
+      <li class="bv-focus dark">
+        <h3 class="h3">${ic(SHIELD)}Krankenkassen fördern mit</h3>
+        <p class="bv-sub">Je nach Krankenkasse gibt es Zuschüsse und Programme für dein Unternehmen und dein Team.</p>
+        <ul class="bv-kk" role="list">${KK.map(([t, d]) => `<li><h4>${t}</h4><p>${d}</p></li>`).join("")}</ul>
+      </li>
+      <li class="bv-card bv-tax">
+        <h3 class="h4">${ic(EURO)}Steuerliche Vorteile</h3>
+        <p>Bis 50&nbsp;€ im Monat kannst du als Sachbezug steuer- und abgabenfrei übernehmen.</p>
+        <table class="bv-table"><caption>Beispiel</caption>
+          <thead><tr><th scope="col">Laufzeit</th><th scope="col">Du zahlst</th><th scope="col">Deine Mitarbeitenden zahlen</th></tr></thead>
+          <tbody><tr><th scope="row">24 Monate</th><td>50&nbsp;€</td><td>9&nbsp;€ im Monat</td></tr><tr><th scope="row">12 Monate</th><td>50&nbsp;€</td><td>19&nbsp;€ im Monat</td></tr></tbody></table>
+        <p class="bv-note">Voraussetzung: Die 50&nbsp;€ sind nicht schon durch andere Sachbezüge belegt, und der Zuschuss kommt zusätzlich zum Gehalt. Steuerliche Details klärst du am besten mit deiner Steuerberatung.</p>
+        <p class="bv-note">Außerdem kannst du zertifizierte Präventionskurse bis 600&nbsp;€ im Jahr pro Mitarbeitendem steuer- und beitragsfrei übernehmen.</p>
+      </li>
+      <li class="bv-card">
+        <h3 class="h4">${ic(TAG)}Günstigere Verträge für dein Team</h3>
+        <p>Direkt mit uns <span class="todo">[Konditionen]</span> oder über EGYM Wellpass. Wir sind Wellpass-Partner: Deine Mitarbeitenden checken per App ein und trainieren bei uns und in vielen weiteren Studios in Deutschland und Österreich.</p>
+      </li>
+      <li class="bv-card">
+        <h3 class="h4">${ic(HEART)}Gesünderes Team</h3>
+        <p>Regelmäßiges Training kann Rückenbeschwerden und Ausfalltagen vorbeugen.</p>
+      </li>
     </ul>
   </div>
 </section>`;
@@ -851,12 +938,12 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
   <div class="wrap"><div class="grid g-35 ruled">
     <div class="map"><iframe title="Karte: Alte Fabrik Köthen, Dessauer Str. 9-10, 06366 Köthen" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Dessauer%20Str.%209-10%2C%2006366%20K%C3%B6then&z=16&output=embed"></iframe>
       <a class="pin-label" href="${CONTACT.maps}">Route in Google Maps planen ↗</a></div>
-    <div class="cell-lg"><h2 id="loc-h">Damit du uns gut findest</h2>
+    <div class="cell-lg loc-card"><h2 id="loc-h">Damit du uns gut findest</h2>
       <address class="mt-24 h4" style="font-style:normal;font-weight:400">${CONTACT.street}<br>${CONTACT.city}</address>
       <div class="contact-btns mt-24"><a class="contact-line" href="${CONTACT.telHref}">${I.phone}${CONTACT.tel}</a><a class="contact-line" href="${CONTACT.waHref}">${I.wa}WhatsApp: ${CONTACT.wa}</a></div>
       <div class="grid g-2 mt-32" style="gap:32px">
-        <table class="table-rows num open-end"><caption class="label hours-title">Betreut <span class="hours-badge">Für alle</span></caption><tr><th scope="row">Mo–Fr</th><td>8–20 Uhr</td></tr><tr><th scope="row">Sa–So</th><td>8–13 Uhr</td></tr></table>
-        <table class="table-rows num open-end"><caption class="label hours-title">Training <span class="hours-badge members">Nur Mitglieder</span></caption><tr><th scope="row">Mo–Fr</th><td>7–23 Uhr</td></tr><tr><th scope="row">Sa–So</th><td>7–18 Uhr</td></tr></table>
+        <div class="hours-card"><table class="table-rows num open-end"><caption class="label hours-title">Betreut <span class="hours-badge">Für alle</span></caption><tr><th scope="row">Mo–Fr</th><td>8–20 Uhr</td></tr><tr><th scope="row">Sa–So</th><td>8–13 Uhr</td></tr></table></div>
+        <div class="hours-card"><table class="table-rows num open-end"><caption class="label hours-title">Training <span class="hours-badge members">Nur Mitglieder</span></caption><tr><th scope="row">Mo–Fr</th><td>7–23 Uhr</td></tr><tr><th scope="row">Sa–So</th><td>7–18 Uhr</td></tr></table></div>
       </div>${btns}
     </div>
   </div></div>
@@ -932,6 +1019,13 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
     mbtn.addEventListener("click", () => { sheet.classList.add("open"); mbtn.setAttribute("aria-expanded", "true"); document.body.classList.add("locked"); $(".close", sheet).focus(); });
     $(".close", sheet).addEventListener("click", close);
     sheet.addEventListener("click", (e) => { if (e.target.closest("[data-open]")) close(); });
+    // (menu sheet) accordion groups: one open at a time
+    sheet.addEventListener("click", (e) => {
+      const b = e.target.closest(".sheet-acc-btn"); if (!b) return;
+      const willOpen = b.getAttribute("aria-expanded") !== "true";
+      $$(".sheet-acc-btn", sheet).forEach((o) => { o.setAttribute("aria-expanded", "false"); $("#" + o.getAttribute("aria-controls")).hidden = true; });
+      if (willOpen) { b.setAttribute("aria-expanded", "true"); $("#" + b.getAttribute("aria-controls")).hidden = false; }
+    });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && sheet.classList.contains("open")) close(); });
   }
 
@@ -946,13 +1040,27 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
     if (o) { e.preventDefault(); if (EMBED && window.parent !== window) { window.parent.postMessage({ afOpen: o.dataset.open }, "*"); return; } openModal(o.dataset.open, o); return; }
     const c = e.target.closest("[data-close]");
     if (c) { const m = c.closest(".modal"); if (m) closeModal(m); return; }
+    // reviews: "Mehr Bewertungen anzeigen" opens the rest, then becomes the link to all reviews on Google
+    const rm = e.target.closest("[data-reviews-more]");
+    if (rm) {
+      const grid = document.getElementById(rm.getAttribute("aria-controls"));
+      // first card the visitor couldn't see yet (on phones only 3 are visible, elsewhere 6)
+      const hiddenCards = $$(".review", grid).filter((r) => r.hidden || getComputedStyle(r).display === "none");
+      hiddenCards.forEach((r) => { r.hidden = false; });
+      grid.classList.add("all");
+      if (hiddenCards[0]) { hiddenCards[0].tabIndex = -1; hiddenCards[0].focus({ preventScroll: false }); }
+      rm.outerHTML = `<a class="btn btn-secondary" href="${CONTACT.maps}" target="_blank" rel="noopener">Alle Bewertungen auf Google ${I.arrow}</a>`;
+      return;
+    }
     const s = e.target.closest("[data-scroll]");
-    if (s) { const tr = document.getElementById(s.dataset.scroll); const w = tr.firstElementChild ? tr.firstElementChild.getBoundingClientRect().width : 300; tr.scrollBy({ left: Number(s.dataset.dir) * w, behavior: "smooth" }); return; }
+    if (s) { const tr = document.getElementById(s.dataset.scroll); const w = (tr.firstElementChild ? tr.firstElementChild.getBoundingClientRect().width : 300) + (parseFloat(getComputedStyle(tr).columnGap) || 0); tr.scrollBy({ left: Number(s.dataset.dir) * w, behavior: "smooth" }); return; }
     const f = e.target.closest("[data-filter]");
     if (f) {
       const g = f.closest("[data-filter-group]"), cat = f.dataset.filter;
       $$("[data-filter]", g).forEach((b) => b.setAttribute("aria-pressed", b === f));
       $$(`[data-cats]`, document.getElementById(g.dataset.filterGroup)).forEach((it) => { it.hidden = cat !== "all" && !it.dataset.cats.split(" ").includes(cat); });
+      // alternating photo rows (Firmenfitness offer list): keep left/right alternating among the rows still shown
+      $$(".ang-row:not([hidden])", document.getElementById(g.dataset.filterGroup)).forEach((r, i) => r.classList.toggle("rev", i % 2 === 1));
     }
   });
   window.addEventListener("message", (e) => { if (e.data && e.data.afOpen && MODALS[e.data.afOpen]) { $$(".modal.open").forEach(closeModal); openModal(e.data.afOpen, document.activeElement); } });
