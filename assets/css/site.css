@@ -5321,14 +5321,6 @@ html body :is(.tile-t, .mt-h, .mt-deal-t, .hero2-h, .ac-box .h3, .ac-uses .h4, .
   .ac-cards-deco--1 { --deco-w: 240px; bottom: -30px; }
   .ac-cards-deco--2 { --deco-w: 260px; bottom: auto; top: 40%; }
 }
-@media (max-width: 359px) {
-  .ac-rows.ac-boxes.ac-cards { grid-template-columns: minmax(0, 1fr); }
-  .ac-rows.ac-boxes.ac-cards > li:nth-child(even) { transform: none; }
-}
-@media (max-width: 374px) {
-  .ac-rows.ac-boxes.ac-cards { grid-template-columns: minmax(0, 1fr); }
-  .ac-rows.ac-boxes.ac-cards > li:nth-child(even) { transform: none; }
-}
 
 /* Alpha Cooling "So läuft deine Anwendung ab": the same steps component as Rehasport (number with brush line, icon right,
    title below) and the same note bar. Inside .wrap--content it lines up with the title, no extra side margin. */
@@ -5533,3 +5525,168 @@ a.tile:hover .tile-btn { background: var(--color-signal-blue); color: var(--colo
 .ac-rows.ac-boxes.ac-cards p { color: var(--color-on-dark-light); }
 .ac-rows.ac-boxes.ac-cards .ac-card-n { color: var(--color-blue-light); }
 .ac-rows.ac-boxes.ac-cards .ac-card-n::after { background: var(--brush-paint-ice); }
+
+/* Kurse, Krankenkassen-Zuschuss box: desktop-only brush strokes in the empty dark areas (never under text) */
+.kk-box { position: relative; overflow: hidden; }
+.kk-box > :not(.kk-brush) { position: relative; z-index: 1; }
+.kk-box > .kk-brush { display: none; opacity: .5; --brush-paint: var(--brush-paint-signal); }
+@media (min-width: 1024px) {
+  .kk-box > .kk-brush { display: block; }
+  .kk-box > .kk-brush--a { right: -70px; bottom: -70px; --deco-w: 320px; --brush-tilt: 192deg; }
+  .kk-box > .kk-brush--b { left: calc(37.5% - 190px); top: 10px; --deco-w: 150px; --brush-tilt: -8deg; --brush-paint: var(--brush-paint-ice); opacity: .4; }
+}
+@media (min-width: 1280px) {
+  .kk-box > .kk-brush--a { right: -60px; bottom: -56px; --deco-w: 380px; }
+  .kk-box > .kk-brush--b { left: calc(37.5% - 230px); top: 14px; --deco-w: 180px; }
+}
+
+/* BGM card: secondary link is a real outline button, same arrow size as the primary */
+.bv-more.btn { width: 100%; justify-content: space-between; text-align: left; margin-top: var(--space-12);
+  --btn-fg: var(--color-steel-blue); --btn-bd: var(--color-steel-blue);
+  --btn-bg-h: var(--color-steel-blue); --btn-fg-h: var(--color-paper); --btn-bd-h: var(--color-steel-blue); }
+.bv-more.btn:hover { text-decoration: none; }
+.bv-more.btn svg { width: 24px; height: 24px; stroke-width: 2.25; }
+
+/* Step chevrons on phones (all pages): every step has the same side padding, so the numbers and icons of steps 1–4
+   sit on one line. Number and icon share a narrow first column; when room is tight, the gap to the text shrinks
+   (never the padding). */
+@media (max-width: 599px) {
+  .steps.steps > li:nth-child(n) { padding-inline: var(--space-20) !important; grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: clamp(var(--space-10), 7vw - 10px, var(--space-20)); }
+}
+.nowrap { white-space: nowrap; }
+.bv-more.btn > span:first-child { flex: 1; }
+
+/* Page heroes below 1024px (not Über uns): photo on top with the people clear, then a long, eased fade into a solid
+   dark-slate block that holds the title, text and button (like the "Offene Kurse" card). No dark wash over the faces. */
+@media (max-width: 1023px) {
+  .hero:not(.hero--team) { --hero-fill: var(--color-dark-slate); background: var(--hero-fill); }
+  .hero:not(.hero--team) .hero-photo { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 3; max-height: none; width: 100%; }
+  .hero:not(.hero--team) .hero-photo img { object-position: 50% 35% !important; }
+  .hero:not(.hero--team) .hero-photo::before { background: linear-gradient(to bottom,
+    transparent 0%, transparent 40%,
+    color-mix(in srgb, var(--hero-fill) 6%, transparent) 50%,
+    color-mix(in srgb, var(--hero-fill) 18%, transparent) 60%,
+    color-mix(in srgb, var(--hero-fill) 38%, transparent) 70%,
+    color-mix(in srgb, var(--hero-fill) 60%, transparent) 78%,
+    color-mix(in srgb, var(--hero-fill) 80%, transparent) 86%,
+    color-mix(in srgb, var(--hero-fill) 94%, transparent) 92%,
+    var(--hero-fill) 97%, var(--hero-fill) 100%) !important; }
+  .hero:not(.hero--team) .wrap, .hero.short:not(.hero--team) .wrap { min-height: 0; margin-top: calc(var(--space-fluid-48, 48px) * -1); align-content: start; }
+  .hero:not(.hero--team) h1 { text-shadow: none; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .hero:not(.hero--team) .hero-photo { aspect-ratio: 16 / 9; }
+}
+/* the shared photo grain (.photo::after) would end in a hard line at the photo's bottom edge: fade it out with the colour */
+@media (max-width: 1023px) {
+  .hero:not(.hero--team) .hero-photo::after { -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 90%); mask-image: linear-gradient(to bottom, #000 45%, transparent 90%); }
+}
+
+/* Alpha Cooling hero facts on phones: the three narrow columns broke the labels into one word per line, so each fact
+   becomes one clear row (figure left, label right, a hairline between rows) and the closing line runs full width */
+@media (max-width: 599px) {
+  .ac-hero .hero2-stats.hero2-stats { display: grid; grid-template-columns: minmax(0, 1fr) !important; }
+  .ac-hero .hero2-stats > li:nth-child(n) { display: grid; grid-template-columns: 80px minmax(0, 1fr); column-gap: var(--space-16); align-items: center;
+    grid-column: 1 / -1; padding: var(--space-14) 0 !important; border-left: 0 !important; border-top: var(--border-hairline) solid var(--color-paper-a28); }
+  .ac-hero .hero2-stats > li:first-child { border-top: 0; }
+  .ac-hero .hero2-stats > li > span:not(.hero2-fig) { font-size: var(--text-16) !important; line-height: var(--leading-145, 1.45); color: var(--color-on-dark-light); }
+  .ac-hero .hero2-stats > li .hero2-fig, .ac-hero .hero2-stats > li .hero2-fig .price-under { font-size: var(--text-24) !important; justify-self: start; }
+  .ac-hero .hero2-stats > li.hero2-txt { display: block; padding: var(--space-16) 0 0 !important; }
+  .ac-hero .hero2-stats > li.hero2-txt p { font-size: 18px !important; max-width: none; }
+}
+
+/* Homepage hero numbers, phones: one tidy list (figure column + label) instead of an uneven 2 + 1 grid,
+   then the claim and a compact Google rating block (score | stars over text). */
+@media (max-width: 599px) {
+  .hero2:not(.ac-hero) .hero2-stats { display: grid; grid-template-columns: 1fr !important; margin-top: var(--space-32); border-top: var(--border-hairline) solid var(--color-paper-a28); }
+  .hero2:not(.ac-hero) .hero2-stats > li:not(.hero2-txt) { display: grid; grid-template-columns: 104px 1fr; align-items: center; column-gap: var(--space-16);
+    padding: var(--space-14) 0 !important; border-left: 0 !important; border-bottom: var(--border-hairline) solid var(--color-paper-a28); }
+  .hero2:not(.ac-hero) .hero2-stats > li .hero2-fig { font-size: var(--text-28) !important; }
+  .hero2:not(.ac-hero) .hero2-stats > li.hero2-txt { grid-column: 1 / -1; border: 0 !important; padding: var(--space-20) 0 var(--space-8) !important; gap: var(--space-18) !important; }
+  .hero2:not(.ac-hero) .hero2-txt p { margin: 0; }
+  .hero2:not(.ac-hero) .hero-proof { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-14); row-gap: var(--space-4); align-items: center; align-self: stretch;
+    padding: var(--space-14) var(--space-16); background: var(--color-paper-a10, rgba(255,255,255,.08)); border-left: 3px solid var(--color-ice-blue); }
+  .hero2:not(.ac-hero) .hero-proof .num { grid-row: 1 / 3; font-size: var(--text-40, 40px) !important; }
+  .hero2:not(.ac-hero) .hero-proof .stars { grid-column: 2; }
+  .hero2:not(.ac-hero) .hero-proof .hp-t { grid-column: 2; line-height: 1.35; }
+}
+
+/* Alpha Cooling effect cards: two columns, two rows on every phone. Below 360px, make room for the long words
+   ("Körpertemperatur", "Heilungsprozesse") at 16px: the grid reaches closer to the screen edges and the cards get
+   less inner padding. Only below 320px (no word would fit) does it fall back to one column. */
+@media (max-width: 359px) {
+  .ac-rows.ac-boxes.ac-cards { margin-inline: calc(6px - var(--pad)); gap: 6px; }
+  .ac-rows.ac-boxes.ac-cards > li { padding-inline: 8px; }
+}
+@media (max-width: 319px) {
+  .ac-rows.ac-boxes.ac-cards { grid-template-columns: minmax(0, 1fr); margin-inline: 0; }
+  .ac-rows.ac-boxes.ac-cards > li:nth-child(even) { transform: none; }
+}
+
+/* Über uns hero below 768px: the whole team must stay visible at every width. No zoom; the photo sits on top at full
+   width in a frame that crops only top and bottom (the faces fill about 16% to 81% of the photo's width), then the
+   same long fade into a solid dark block that holds the badge, title, text and buttons as the other page heroes. */
+@media (max-width: 767px) {
+  .hero--team { --hero-fill: var(--color-ink); background: var(--hero-fill); }
+  .hero--team .hero-photo { position: relative !important; inset: auto !important; height: auto !important; max-height: none !important; width: 100%; aspect-ratio: 1 / 1 !important; overflow: hidden; }
+  .hero--team .hero-photo img { transform: none !important; object-position: 50% 46% !important; }
+  .hero--team .hero-photo::before { background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--hero-fill) 35%, transparent) 0%, transparent 18%, transparent 62%,
+    color-mix(in srgb, var(--hero-fill) 25%, transparent) 72%,
+    color-mix(in srgb, var(--hero-fill) 60%, transparent) 82%,
+    color-mix(in srgb, var(--hero-fill) 88%, transparent) 91%,
+    var(--hero-fill) 98%, var(--hero-fill) 100%) !important; }
+  .hero--team .hero-photo::after { -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 92%); mask-image: linear-gradient(to bottom, #000 55%, transparent 92%); }
+  .hero--team .wrap { min-height: 0 !important; margin-top: calc(var(--space-fluid-48, 48px) * -1); align-content: start; }
+}
+@media (min-width: 600px) and (max-width: 767px) {
+  .hero--team .hero-photo { aspect-ratio: 4 / 3 !important; }
+}
+
+/* Alpha Cooling hero below 1024px: same build as the page heroes. Photo on top (clear, no dark wash), a long eased fade
+   into dark slate, title, text and button on the dark slate, then the key figures as their own black block with room
+   to breathe: two columns, the figure above its label, the members note as a full-width row below. */
+@media (max-width: 1023px) {
+  .ac-hero { --hero-fill: var(--color-dark-slate); background: var(--hero-fill); }
+  .ac-hero .hero2-bg { position: relative; inset: auto; display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-position: 50% 50%; filter: none; }
+  .ac-hero::before { inset: 0 0 auto 0 !important; aspect-ratio: 4 / 3; height: auto; background: linear-gradient(to bottom,
+    transparent 0%, transparent 40%,
+    color-mix(in srgb, var(--hero-fill) 6%, transparent) 50%,
+    color-mix(in srgb, var(--hero-fill) 18%, transparent) 60%,
+    color-mix(in srgb, var(--hero-fill) 38%, transparent) 70%,
+    color-mix(in srgb, var(--hero-fill) 60%, transparent) 78%,
+    color-mix(in srgb, var(--hero-fill) 80%, transparent) 86%,
+    color-mix(in srgb, var(--hero-fill) 94%, transparent) 92%,
+    var(--hero-fill) 97%, var(--hero-fill) 100%) !important; }
+  .ac-hero::after { inset: 0 0 auto 0; aspect-ratio: 4 / 3; height: auto;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 90%); mask-image: linear-gradient(to bottom, #000 45%, transparent 90%); }
+  .ac-hero .hero2-in { min-height: 0; margin-top: calc(var(--space-fluid-48) * -1); padding: 0 var(--pad) 0; }
+  .ac-hero .hero2-h { text-shadow: none; }
+
+  section.ac-hero .hero2-stats.hero2-stats { margin: var(--space-40) calc(var(--pad) * -1) 0; padding: var(--space-8) var(--pad) var(--space-32);
+    background: var(--color-ink); border-top: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: var(--space-24); }
+  section.ac-hero .hero2-stats.hero2-stats > li:nth-child(n) { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-8); grid-column: auto;
+    padding: var(--space-24) 0 !important; border-left: 0 !important; border-top: 0; }
+  section.ac-hero .hero2-stats.hero2-stats > li:nth-child(n+3):nth-child(n) { border-top: var(--border-hairline) solid var(--color-paper-a16); }
+  section.ac-hero .hero2-stats.hero2-stats > li .hero2-fig, section.ac-hero .hero2-stats.hero2-stats > li .hero2-fig .price-under { font-size: 36px !important; line-height: 1; }
+  section.ac-hero .hero2-stats.hero2-stats > li > span:not(.hero2-fig) { color: var(--color-on-dark-light); line-height: var(--leading-145); }
+  section.ac-hero .hero2-stats.hero2-stats > li.hero2-txt:nth-child(n) { display: flex; align-items: center; grid-column: auto; padding: var(--space-24) 0 !important; border-top: var(--border-hairline) solid var(--color-paper-a16); }
+  .ac-hero .hero2-txt p { font-size: 18px !important; }
+}
+@media (min-width: 600px) and (max-width: 1023px) {
+  .ac-hero .hero2-bg, .ac-hero::before, .ac-hero::after { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  section.ac-hero .hero2-stats.hero2-stats { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  section.ac-hero .hero2-stats.hero2-stats > li:nth-child(n+3):nth-child(n) { border-top: 0; }
+}
+
+/* "Vorteile für Unternehmen": the loose stroke above the section sat tight under the FAQ box. On desktop it moves
+   down into the free space above the heading (left of the contact card), with clear room to both. */
+@media (min-width: 1024px) {
+  .bgm-v > .bs-rail:has(> .bs--margin-left) { overflow: visible; }
+  .bgm-v > .bs-rail > .bs--margin-left { top: calc(50% + var(--bgm-bs-drop, 96px)); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .bgm-v { --bgm-bs-drop: 44px; } }

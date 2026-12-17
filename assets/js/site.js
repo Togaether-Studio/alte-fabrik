@@ -969,7 +969,7 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
         <div class="bv-person"><img src="assets/img/charis.jpg" alt="Charis Mansfeld-Römer, Ansprechpartnerin für BGM" loading="lazy">
           <div><p class="bv-name">Charis Mansfeld-Römer</p><p class="bv-qual">Fitnessfachwirtin B.Sc. und Ernährungsberaterin DGE</p><p class="bv-role">Leitung Betriebliches Gesundheitsmanagement</p></div></div>
         <a class="btn btn-primary btn-lg bv-cta" href="erstgespraech.html">BGM-Angebot anfragen ${I.arrow}</a>
-        <a class="bv-more" href="firmenfitness.html">Mehr zu unserem BGM-Angebot erfahren ${I.arrow}</a>
+        <a class="btn btn-secondary btn-lg bv-more" href="firmenfitness.html"><span>Mehr zu unserem <span class="nowrap">BGM-Angebot</span> erfahren</span> ${I.arrow}</a>
       </aside>
     </div>
     <ul class="bv-grid" role="list">
@@ -1214,18 +1214,13 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
     $$("[data-reveal]").forEach((el) => io.observe(el));
   } else $$("[data-reveal]").forEach((el) => el.classList.add("in"));
 
-  // Privacy-friendly YouTube: only when a media spot is switched on (data-yt-enabled="true").
-  // Shows the self-hosted image with a play button and a note; the youtube-nocookie player loads only after a click.
+  // YouTube: when a media spot is switched on (data-yt-enabled="true"), embed the youtube-nocookie player
+  // straight away, so visitors see YouTube's own preview and play button. The <img> stays as a no-JS fallback.
   $$("[data-yt]").forEach((box) => {
     if (box.dataset.ytEnabled !== "true") return;
     const id = box.dataset.yt.replace(/[^\w-]/g, ""), title = box.dataset.ytTitle || "Video";
-    box.classList.add("yt-ready");
-    box.insertAdjacentHTML("beforeend", `<button class="yt-play" type="button" aria-label="${title} abspielen (YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></button><p class="yt-note">Beim Abspielen werden Daten an YouTube übertragen.</p>`);
-    box.querySelector(".yt-play").addEventListener("click", () => {
-      box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
-      box.classList.add("yt-on");
-      box.querySelector("iframe").focus();
-    }, { once: true });
+    box.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&playsinline=1" title="${title}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    box.classList.add("yt-ready", "yt-on");
   });
 
   // Brush thread (DESIGN "Brush thread"): one stroke per section at most. A section with data-bs="long-r|long-l|curve-r|curve-l"
