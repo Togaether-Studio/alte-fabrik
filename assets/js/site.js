@@ -1271,7 +1271,7 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
    No user_data: the site has no logins, so feedback arrives without a name or email. */
 (function (d) {
   window.Userback = window.Userback || {};
-  window.Userback.access_token = "A-hdAmArp31NpbRFhIhetUYrbfsjUdw5CdQTIGVSAobbnvjJOe5L";
+  window.Userback.access_token = "P-Myg8ElRh6GgJBIceMHrVlh3YJ";
   var s = d.createElement("script"); s.async = true; s.src = "https://static.userback.io/widget/v1.js";
   (d.head || d.body).appendChild(s);
 })(document);
