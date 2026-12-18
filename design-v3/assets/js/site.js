@@ -1010,8 +1010,8 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
         <!-- Static OpenStreetMap image, self-hosted: no request to Google on page load (DSGVO). Map data © OpenStreetMap contributors (ODbL), credit must stay visible. -->
         <a class="loc2-map-link" href="${CONTACT.maps}" target="_blank" rel="noopener" aria-label="Karte: Alte Fabrik Köthen, Dessauer Str. 9–10. In Google Maps öffnen (neuer Tab)">
           <picture>
-            <source type="image/webp" srcset="assets/img/map-koethen.webp 1000w, assets/img/map-koethen@2x.webp 2000w" sizes="(max-width: 1023px) 100vw, 58vw">
-            <img src="assets/img/map-koethen.jpg" srcset="assets/img/map-koethen.jpg 1000w, assets/img/map-koethen@2x.jpg 2000w" sizes="(max-width: 1023px) 100vw, 58vw" width="1000" height="640" loading="lazy" decoding="async" alt="Karte: Alte Fabrik Köthen, Dessauer Str. 9–10">
+            <source type="image/webp" srcset="assets/img/map-koethen.webp?v=2 1000w, assets/img/map-koethen@2x.webp?v=2 1700w" sizes="(max-width: 1023px) 100vw, 58vw">
+            <img src="assets/img/map-koethen.jpg?v=2" srcset="assets/img/map-koethen.jpg?v=2 1000w, assets/img/map-koethen@2x.jpg?v=2 1700w" sizes="(max-width: 1023px) 100vw, 58vw" width="1000" height="640" loading="lazy" decoding="async" alt="Karte: Alte Fabrik Köthen, Dessauer Str. 9–10">
           </picture>
           <span class="loc2-hint" aria-hidden="true">${I.pin}In Google Maps öffnen</span>
         </a>
@@ -1266,3 +1266,12 @@ ${BLOCKS.offers({ dataset: { anchor: el.dataset.offersAnchor || "" } })}`;
   if (document.fonts) document.fonts.ready.then(queueClears);
   queueClears();
 })();
+
+/* Userback feedback widget (review phase): loads on every page that uses this script.
+   No user_data: the site has no logins, so feedback arrives without a name or email. */
+(function (d) {
+  window.Userback = window.Userback || {};
+  window.Userback.access_token = "A-hdAmArp31NpbRFhIhetUYrbfsjUdw5CdQTIGVSAobbnvjJOe5L";
+  var s = d.createElement("script"); s.async = true; s.src = "https://static.userback.io/widget/v1.js";
+  (d.head || d.body).appendChild(s);
+})(document);
