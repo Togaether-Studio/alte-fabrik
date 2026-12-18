@@ -5690,3 +5690,80 @@ a.tile:hover .tile-btn { background: var(--color-signal-blue); color: var(--colo
   .bgm-v > .bs-rail > .bs--margin-left { top: calc(50% + var(--bgm-bs-drop, 96px)); }
 }
 @media (min-width: 1024px) and (max-width: 1279px) { .bgm-v { --bgm-bs-drop: 44px; } }
+
+/* Home hero from 1024px: title and actions always sit at the bottom, a few pixels above the stats row, on any screen
+   height. Action order: the white outlined link on top, the blue primary button with its note below. */
+@media (min-width: 1024px) {
+  .hero2:not(.ac-hero) .hero2-main { margin-top: auto; margin-bottom: 0; }
+  .hero2:not(.ac-hero) .hero2-stats { margin-top: var(--space-24); }
+  .hero2:not(.ac-hero) .hero2-main-cta .hero2-note { margin-bottom: 0; }
+}
+
+/* Studio stroke (desktop): sits in the empty space above and right of the heading, anchored to the screen's right
+   edge (not the content column), so on wide screens it never runs under the heading text */
+@media (min-width: 1024px) {
+  .wrap.studio > .studio-deco { top: clamp(-90px, -4vw, -40px); right: min(calc(var(--pad) * -1 - 24px), calc((100% - 100vw) / 2 - 24px)); --deco-w: clamp(280px, 22vw, 420px); }
+}
+
+/* Photo tiles on desktop (hover screens from 768px): the hidden "Mehr erfahren" button takes no space until hover,
+   so every title sits at the same height at the bottom of its tile. On hover, text and button open together and the
+   title moves up. Touch screens and phones keep the button always visible. */
+@media (hover: hover) and (min-width: 768px) {
+  .tiles .tile-btn { max-height: 0; margin-top: 0; padding-block: 0; min-height: 0; overflow: hidden;
+    transition: opacity .3s var(--ease), transform .3s var(--ease), max-height .45s var(--ease), margin-top .45s var(--ease), padding .45s var(--ease), background .2s var(--ease); }
+  .tiles a.tile:is(:hover, :focus-visible) .tile-btn { max-height: 64px; min-height: 44px; margin-top: var(--space-16); padding-block: var(--space-10); }
+}
+
+/* "Warum sich BGM" stroke (desktop): sits higher, in the empty space above the dark figures card, anchored to the
+   screen's right edge; the content stacks above it, so even on very wide screens it can never paint over the card */
+@media (min-width: 1024px) {
+  .ff-wrap > .why-deco { top: clamp(-70px, -3vw, -24px); right: min(calc(var(--pad) * -1 - 24px), calc((100% - 100vw) / 2 - 24px)); --deco-w: clamp(320px, 26vw, 480px); }
+  .ff-wrap:has(> .why-deco) > :not(.why-deco) { position: relative; z-index: 1; }
+}
+
+/* 30 Jahre badge: built from the design system instead of the gold image. Fabrik-blue disc, a fine ice-blue inner
+   ring, "30" in the heading face (Anton) in white with a short dry brush mark under it, "JAHRE" in DM Sans caps.
+   Everything scales with the badge's own width (container units), so one rule serves the hero and the history band. */
+.badge-30 { container-type: inline-size; position: relative; display: grid; place-content: center; justify-items: center; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #2277B3 0%, var(--color-fabrik-blue) 55%, #15557F 100%); color: var(--color-white);
+  box-shadow: 0 10px 28px rgba(10, 14, 18, .35); line-height: 1; }
+.badge-30::before { content: ""; position: absolute; inset: 6%; border-radius: 50%; border: 1.5px solid var(--color-ice-blue); opacity: .75; pointer-events: none; }
+.badge-30 .b30-n { position: relative; font-family: var(--font-heading); font-weight: 400; font-size: 46cqi; letter-spacing: .01em; line-height: .9; }
+.badge-30 .b30-n::after { content: ""; position: absolute; left: -8%; right: -8%; bottom: -12%; height: 15%; background: var(--color-ice-blue);
+  -webkit-mask: var(--brush-bar-dry) center / 100% 100% no-repeat; mask: var(--brush-bar-dry) center / 100% 100% no-repeat; transform: rotate(-4deg); }
+.badge-30 .b30-t { margin-top: 9cqi; font-family: var(--font); font-weight: 700; font-size: 12cqi; letter-spacing: .2em; text-transform: uppercase; padding-left: .2em; }
+.hero .hero-panel .hero-badge.badge-30 { height: auto; }
+.hist-one .hist-logo.badge-30 { height: auto; }
+
+/* Location map: a close-up "photo" of the streets around the studio (self-made from OpenStreetMap, recoloured to the
+   site's blue grey, own pin). A clear zoom on hover shows it is clickable (opens Google Maps). */
+.loc2-map-link img { transition: transform .6s var(--ease, ease); }
+.loc2-map-link:is(:hover, :focus-visible) img { transform: scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .loc2-map-link img { transition: none; } .loc2-map-link:is(:hover, :focus-visible) img { transform: none; } }
+
+/* 30 Jahre badge, v2: a paint stamp. The disc is drawn by ::before; a fan stroke (::after) peeks out behind it at the
+   lower right; "ALTE FABRIK KÖTHEN · SEIT 1996" runs around the rim, a dashed ring frames the centre, and the "30"
+   carries an ice-blue dry brush mark. */
+.badge-30 { background: none; box-shadow: none; isolation: isolate; overflow: visible; }
+.badge-30::before { inset: 0; border: 0; opacity: 1; z-index: -1;
+  background: radial-gradient(circle at 30% 25%, #2277B3 0%, var(--color-fabrik-blue) 55%, #15557F 100%);
+  box-shadow: 0 10px 28px rgba(10, 14, 18, .35), inset 0 0 0 1.5px rgba(131, 186, 226, .35); }
+.badge-30::after { content: ""; position: absolute; z-index: -2; width: 128%; aspect-ratio: 2.506; right: -46%; bottom: -10%;
+  background: linear-gradient(120deg, #2C7FBA 0%, #4F98CF 60%, var(--color-ice-blue) 100%);
+  -webkit-mask: var(--brush-fan) center / 100% 100% no-repeat; mask: var(--brush-fan) center / 100% 100% no-repeat;
+  transform: rotate(-24deg); opacity: .95; pointer-events: none; }
+.badge-30 .b30-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: b30-spin 60s linear infinite; }
+.badge-30 .b30-ring text { font-family: var(--font); font-weight: 700; font-size: 8.4px; letter-spacing: .5px; fill: var(--color-ice-blue); }
+.badge-30 .b30-ring .b30-dash { fill: none; stroke: var(--color-white); stroke-opacity: .35; stroke-width: .6; stroke-dasharray: 1.4 1.6; }
+@keyframes b30-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .badge-30 .b30-ring { animation: none; } }
+.badge-30 .b30-n { font-size: 30cqi; margin-top: 2cqi; }
+.badge-30 .b30-n::after { background: var(--color-ice-blue); height: 13%; bottom: -14%; left: -14%; right: -14%; transform: rotate(-5deg); }
+.badge-30 .b30-t { margin-top: 7cqi; font-size: 8.5cqi; letter-spacing: .24em; padding-left: .24em; }
+/* the peeking stroke goes out to the lower left, away from the heading and text beside the badge */
+.badge-30::after { width: 112%; right: auto; left: -40%; bottom: -16%; transform: scaleX(-1) rotate(-22deg); }
+
+/* Home hero on every screen size: the white outlined link on top, the blue primary button with its note below */
+.hero2:not(.ac-hero) .hero2-cta > .hero2-link { order: -1; }
+/* no peeking stroke behind the 30 Jahre badge (removed on request) */
+.badge-30::after { content: none; display: none; }
