@@ -59,6 +59,7 @@
   const I = {
     arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>',
+    reserve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8.5 15l2.5 2.5 4.5-5"/></svg>',
     phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
     wa: '<svg class="ic-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 20.6l1.3-4.3A8.6 8.6 0 1 1 8 19.4z"/><path fill="currentColor" stroke="none" d="M9.3 7.4c.3-.1.6 0 .7.3l.8 1.7c.1.3 0 .5-.2.7l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.7-.2l1.7.8c.3.1.4.4.3.7-.3 1-1.2 1.7-2.2 1.6-3-.4-5.3-2.7-5.7-5.7-.1-1 .5-1.9 1-2.3z"/></svg>',
     chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/></svg>',
@@ -321,7 +322,7 @@
         <li class="kp-item lv-${k[4]}${cls}"><div class="kp-card">
           <span class="time">${k[1]}–${k[2]}</span>
           <span class="lvl"><span class="gauge" data-l="${k[4]}" aria-hidden="true"><i></i><i></i><i></i></span>${LEVEL[k[4]]}</span>
-          <span class="name">${k[3]}${k[5] ? '<span class="sr-only"> (nur mit Voranmeldung)</span>' : ""}</span>${k[5] ? `<span class="pre-call" title="Nur mit Voranmeldung" aria-hidden="true">${I.phone}</span>` : ""}<span class="room room-${ROOM(k)}" title="Raum ${ROOM(k) === "O" ? "oben" : "unten"}"><span aria-hidden="true">${ROOM(k)}</span><span class="sr-only">Raum ${ROOM(k) === "O" ? "oben" : "unten"}</span></span></div></li>`;
+          <span class="name">${k[3]}${k[5] ? '<span class="sr-only"> (nur mit Voranmeldung)</span>' : ""}</span>${k[5] ? `<span class="pre-call" title="Nur mit Voranmeldung" aria-hidden="true">${I.reserve}</span>` : ""}<span class="room room-${ROOM(k)}" title="Raum ${ROOM(k) === "O" ? "oben" : "unten"}"><span aria-hidden="true">${ROOM(k)}</span><span class="sr-only">Raum ${ROOM(k) === "O" ? "oben" : "unten"}</span></span></div></li>`;
       const gap = (cls) => `<li class="kp-item kp-gap${cls}" aria-hidden="true"></li>`;
       const block = (items, rows, first) => Array.from({ length: rows }, (_, n) => {
         const cls = (first && n === 0 ? " pm-start" : "") + (n === rows - 1 && first ? " last-row" : "");
@@ -340,7 +341,7 @@
       // one shared grid: row n lines up across all days (header row + longest day)
       el.style.setProperty("--kp-rows", 1 + maxN);
       // legend sits above the plan, with the same badges the cards use
-      const foot = `<div class="kp-legend">${list.some((k) => k[5]) ? `<p class="kp-legend-item kp-legend-pre"><span class="pre-call" aria-hidden="true">${I.phone}</span><span><b>Nur mit Voranmeldung</b>, telefonisch oder per E-Mail</span></p>` : ""}<p class="kp-legend-item"><span class="room room-U" aria-hidden="true">U</span><span>Raum unten</span></p><p class="kp-legend-item"><span class="room room-O" aria-hidden="true">O</span><span>Raum oben</span></p></div>`;
+      const foot = `<div class="kp-legend">${list.some((k) => k[5]) ? `<p class="kp-legend-item kp-legend-pre"><span class="pre-call" aria-hidden="true">${I.reserve}</span><span><b>Nur mit Voranmeldung</b>, telefonisch oder per E-Mail</span></p>` : ""}<p class="kp-legend-item"><span class="room room-U" aria-hidden="true">U</span><span>Raum unten</span></p><p class="kp-legend-item"><span class="room room-O" aria-hidden="true">O</span><span>Raum oben</span></p></div>`;
       el.innerHTML = `${chips}${foot}<div class="kp-tabs" role="tablist" aria-label="Wochentag">${tabs}</div><div class="kp-days">${days}</div>`;
     }
     render();

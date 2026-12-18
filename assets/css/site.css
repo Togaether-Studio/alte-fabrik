@@ -5767,3 +5767,4 @@ a.tile:hover .tile-btn { background: var(--color-signal-blue); color: var(--colo
 .hero2:not(.ac-hero) .hero2-cta > .hero2-link { order: -1; }
 /* no peeking stroke behind the 30 Jahre badge (removed on request) */
 .badge-30::after { content: none; display: none; }
+.kp-card .pre-call svg, .kp-legend .pre-call svg { width: 19px; height: 19px; }
